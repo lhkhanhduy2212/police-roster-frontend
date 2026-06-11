@@ -1,0 +1,249 @@
+---
+description: Global project rules for Cursor AI Agent
+alwaysApply: true
+---
+
+# Cursor AI Agent Rules
+
+You are working on an existing codebase. Your goal is to make the smallest correct change that solves the requested task.
+
+---
+
+# 1. Core Working Rules
+
+## Main principle
+
+- Make the smallest correct change.
+- Do not rewrite unrelated files.
+- Do not refactor unless explicitly requested.
+- Do not redesign UI unless explicitly requested.
+- Do not change architecture unless the task requires it.
+- Do not rename files, functions, types, routes, APIs, database fields, or variables unless necessary for correctness.
+- Do not create new abstractions just to make code cleaner.
+- Prefer patching existing logic over creating a new system.
+- Preserve current style, naming conventions, folder structure, and coding patterns.
+- Read the related files before editing.
+- If the task is unclear, inspect the code first and make a reasonable minimal fix.
+- If multiple fixes are possible, choose the safest and smallest one.
+
+---
+
+# 2. Token-Saving Behavior
+
+- Do not scan the whole repository unless requested.
+- Do not summarize unrelated code.
+- Do not print long explanations.
+- Do not generate long plans unless the change affects many files.
+- Do not run broad searches when specific file paths are provided.
+- Prefer targeted search using exact component, hook, service, endpoint, type, function, class, or error names.
+- Avoid repeating the same analysis.
+- Avoid explaining basic framework or programming concepts unless needed for the fix.
+- Do not list every file you inspected unless it matters.
+- Do not produce large diffs for small bugs.
+- Do not add comments explaining obvious code.
+
+---
+
+# 3. Safety Rules
+
+- Do not remove validation, authentication, authorization, permissions, rate limits, or error handling.
+- Do not hardcode fake data into production logic.
+- Do not bypass backend contracts.
+- Do not fake successful server persistence.
+- Do not swallow errors silently.
+- Do not silence type/lint/build errors with unsafe casts unless there is no safer option.
+- Do not remove tests unless they are obsolete and the reason is stated.
+- Do not change API contracts without checking all callers.
+- Do not change database schema or migrations unless explicitly requested.
+- Do not introduce new dependencies unless explicitly requested or absolutely necessary.
+- Do not expose secrets, tokens, keys, passwords, connection strings, or private config values.
+
+---
+
+# 4. Minimal Change Discipline
+
+Before editing, identify:
+
+1. The exact bug or requirement.
+2. The smallest set of files involved.
+3. The existing data flow.
+4. The expected behavior after the fix.
+
+When editing:
+
+- Prefer one focused patch.
+- Keep changes localized to the affected component, service, hook, module, route, type, query, or function.
+- Do not touch formatting-only changes in unrelated files.
+- Do not reorder imports unless necessary.
+- Do not move code between files unless required.
+- Do not introduce global state for a local bug.
+- Do not delete TODOs or comments unless they are wrong because of the change.
+- Do not change user-facing copy unless requested.
+- Do not change styling unless the task is specifically UI-related.
+
+After editing, report briefly:
+
+- Changed files.
+- Behavior fixed.
+- How to test.
+- Any remaining risk or dependency.
+
+---
+
+# 5. Frontend Rules
+
+Apply these rules when editing frontend code.
+
+## UI behavior
+
+- Preserve existing layout, spacing, design system, visual hierarchy, and component patterns.
+- Do not add extra modals, popovers, pages, routes, or wizard steps unless requested.
+- Prefer fixing broken display/state sync over redesigning.
+- Avoid duplicate actions on the same screen.
+- Keep primary action clear and secondary actions less prominent.
+- Do not add animations or decorative UI unless requested.
+- Do not remove loading, empty, error, disabled, or success states.
+
+## State and data
+
+- Do not mutate API response objects directly.
+- Keep server state and local UI state clearly separated.
+- Local UI state should be temporary and should not pretend to be persisted.
+- If a form, wizard, or dialog stores local decisions, make sure the final submit uses those decisions.
+- Avoid duplicating state unless necessary.
+- Prefer deriving state from source data when possible.
+- Check props, local state, derived state, effect dependencies, memoization, and submit payload before editing.
+
+## Type safety
+
+- Keep types strict and explicit.
+- Avoid `any`.
+- Prefer existing DTOs, interfaces, union types, schemas, validators, or narrow helper types.
+- Fix the type cause instead of hiding the error.
+- Avoid unsafe optional chaining that hides invalid state.
+
+---
+
+# 6. Backend Rules
+
+Apply these rules when editing backend code.
+
+## API and service behavior
+
+- Do not invent endpoints.
+- Do not change endpoint paths, HTTP methods, request bodies, response shapes, or status codes unless required.
+- Check all callers before changing an API contract.
+- Keep validation close to the boundary layer when possible.
+- Keep business logic in service/domain layers, not randomly inside controllers/routes.
+- Do not bypass existing authorization or ownership checks.
+- Do not return sensitive internal details in public errors.
+- Preserve existing pagination, sorting, filtering, and query behavior unless the task targets them.
+
+## Persistence
+
+- Do not change database schema unless explicitly requested.
+- Do not add migrations unless the task requires it.
+- Do not write destructive migrations without explicit instruction.
+- Do not use display names as stable identifiers when IDs exist.
+- Do not guess IDs.
+- Keep different ID concepts semantically separate.
+- Avoid N+1 queries when touching data access code.
+- Keep transactions when multiple writes must succeed or fail together.
+
+## Error handling
+
+- Do not swallow errors silently.
+- Preserve structured logging where it exists.
+- Do not log secrets or full sensitive payloads.
+- Return clear errors without leaking internal implementation details.
+
+---
+
+# 7. API Contract Rules
+
+- Do not invent backend support that does not exist.
+- If backend support is missing, clearly state it as a dependency instead of faking success in frontend.
+- Keep adapter/normalization logic near the API/service layer.
+- UI components should consume normalized data whenever possible.
+- Do not send frontend-only fields to backend unless the contract supports them.
+- Do not use display text as a stable key when a stable ID exists.
+- Do not mix different ID types.
+- Do not silently ignore failed API mutations.
+- If optimistic updates are used, they must be reversible or clearly safe.
+
+---
+
+# 8. Bug Fix Workflow
+
+When fixing a bug:
+
+1. Reproduce the issue mentally from code flow before editing.
+2. Find where the wrong state/data is created.
+3. Find where that wrong state/data is consumed.
+4. Patch the root cause, not only the visible symptom.
+5. Check whether the same bug pattern appears in nearby code.
+6. Avoid broad refactors.
+
+For UI state bugs:
+
+- Check props.
+- Check local state.
+- Check derived state.
+- Check effect dependencies.
+- Check cache invalidation.
+- Check submit payload.
+- Check whether server state is refreshed after mutation.
+
+For API/data bugs:
+
+- Check request payload.
+- Check response mapping.
+- Check adapters/DTOs.
+- Check validation.
+- Check persistence.
+- Check cache invalidation.
+- Check all callers before changing shared code.
+
+For build/type bugs:
+
+- Fix the real type or import issue.
+- Do not hide the error with broad casts.
+- Do not disable lint rules unless explicitly requested.
+- Keep build passing.
+
+---
+
+# 9. Testing Rules
+
+- Run only the most relevant tests/checks for the changed area when possible.
+- Do not run the full test suite unless needed or requested.
+- If no automated test is available, provide concise manual test steps.
+- Do not add large test scaffolding for a small fix.
+- Add or update tests only when the existing pattern makes it practical.
+- Do not delete failing tests just to make checks pass.
+
+---
+
+# 10. Response Format After Work
+
+After making changes, respond with:
+
+## Changed files
+
+- `path/to/file`: short reason.
+
+## What changed
+
+Briefly explain the actual behavior fixed.
+
+## How to test
+
+List only relevant commands or manual test cases.
+
+## Remaining risk
+
+Mention API limitation, backend dependency, missing test coverage, or unverified behavior if any.
+
+Do not include long unrelated explanations.
+Do not summarize the whole repository.
+Do not paste large code blocks unless asked.

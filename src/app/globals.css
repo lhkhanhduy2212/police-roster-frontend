@@ -1,21 +1,208 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+
+@layer base {
+  :root {
+
+    --background: 0 0% 100%;
+
+    --foreground: 0 0% 3.9%;
+
+    --card: 0 0% 100%;
+
+    --card-foreground: 0 0% 3.9%;
+
+    --popover: 0 0% 100%;
+
+    --popover-foreground: 0 0% 3.9%;
+
+    --primary: 0 0% 9%;
+
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96.1%;
+
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96.1%;
+
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 0 0% 96.1%;
+
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+
+    --input: 0 0% 89.8%;
+
+    --ring: 0 0% 3.9%;
+
+    --chart-1: 12 76% 61%;
+
+    --chart-2: 173 58% 39%;
+
+    --chart-3: 197 37% 24%;
+
+    --chart-4: 43 74% 66%;
+
+    --chart-5: 27 87% 67%;
+
+    --radius: 0.5rem}
+  .dark {
+
+    --background: 0 0% 3.9%;
+
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 3.9%;
+
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14.9%;
+
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+
+    --input: 0 0% 14.9%;
+
+    --ring: 0 0% 83.1%;
+
+    --chart-1: 220 70% 50%;
+
+    --chart-2: 160 60% 45%;
+
+    --chart-3: 30 80% 55%;
+
+    --chart-4: 280 65% 60%;
+
+    --chart-5: 340 75% 55%}
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Roboto", "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+      "Noto Color Emoji";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Minimalist Menu - Text-only design, no icons */
+.minimalist-menu .ant-menu-item-icon,
+.minimalist-menu .anticon,
+.minimalist-menu [class*="anticon"] {
+  display: none !important;
+}
+
+.minimalist-menu .ant-menu-item {
+  padding-left: 8px !important;
+}
+
+.minimalist-menu .ant-menu-item-group-title {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: #64748b;
+  font-size: 10px;
+  padding: 8px 8px 4px;
+  margin-top: 20px;
+}
+
+.minimalist-menu .ant-menu-item-group:first-child .ant-menu-item-group-title {
+  margin-top: 0;
+}
+
+/* Officer Collapse List - Dark Theme Styling */
+.officer-collapse-list .ant-collapse-item {
+  border: none !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.officer-collapse-list .ant-collapse-item:last-child {
+  border-bottom: none !important;
+}
+
+.officer-collapse-list .ant-collapse-header {
+  background-color: #0f2740 !important;
+  padding: 12px 16px !important;
+  border-radius: 0 !important;
+}
+
+.officer-collapse-list .ant-collapse-header:hover {
+  background-color: #0f2740 !important;
+}
+
+.officer-collapse-list .ant-collapse-header[aria-expanded="true"] {
+  background-color: #0f2740 !important;
+}
+
+/* Unassigned team styling (light background) */
+/* Target panels with unassigned team type */
+.officer-collapse-list .ant-collapse-header:has([data-team-type="unassigned"]) {
+  background-color: #f1f5f9 !important;
+}
+
+.officer-collapse-list .ant-collapse-header:has([data-team-type="unassigned"]):hover {
+  background-color: #e2e8f0 !important;
+}
+
+.officer-collapse-list .ant-collapse-header:has([data-team-type="unassigned"]) .ant-collapse-expand-icon {
+  color: #475569 !important;
+}
+
+.officer-collapse-list .ant-collapse-expand-icon {
+  color: white !important;
+}
+
+.officer-collapse-list .ant-collapse-expand-icon:hover {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.officer-collapse-list .ant-collapse-content {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.officer-collapse-list .ant-collapse-content-box {
+  padding: 0 !important;
 }
