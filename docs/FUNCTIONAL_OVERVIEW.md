@@ -1,36 +1,47 @@
 # Functional Overview
 
-## 1. Dashboard (Landing)
-The entry point of the application provides a high-level summary of the police force readiness.
--   **Stats Grid**: Displays real-time counts of:
-    -   Ready Officers vs Total Officers.
-    -   Active Vehicles.
-    -   Approved Shifts (Assignments).
--   **Plan Summary**: Shows the current planned day and priority assignments.
--   **Readiness Alerts**: Lists system alerts regarding force readiness (e.g., shortages, maintenance).
--   **Activity Timeline**: Tracks recent actions within the system.
+## Authentication and access
 
-## 2. Navigation & Layout
--   **Public**: Login interface.
--   **Protected (Dashboard)**: Sidebar navigation allowing access to:
-    -   Roster (Daily status & assignments).
-    -   Personnel (Management of officer records).
-    -   Vehicles (Fleet management).
-    -   Tools (Equipment tracking).
-    -   Settings.
+- Public login and logout flows
+- Authentication state initialization on application startup
+- Protected dashboard routes
+- Permission-aware navigation and actions
 
-## 3. Roster Management
-*Status: In Development*
-Intended to be the core engine for daily deployments.
--   **Features**:
-    -   Assign officers to shifts/posts.
-    -   Filter by team/ward.
-    -   Visualize coverage gaps.
+## Operations dashboard
 
-## 4. Technical Architecture
--   **Frontend**: Next.js 15 using the App Router for nested layouts and simplified data fetching.
--   **API Integration**:
-    -   `dashboardService`: Fetches summary data from `/api/dashboard/summary`.
-    -   Includes error handling and fallback data structures.
--   **State Management**:
-    -   `zustand` is used for client-side state (e.g., Authentication).
+- Readiness and resource summary cards
+- Operational activity feed
+- Consolidated access to roster and management modules
+
+## Daily roster
+
+- Navigate between roster dates
+- Review officers by team and availability
+- Assign officers to posts and shifts
+- Allocate vehicles and support tools
+- Edit shift details and squad assignments
+- Review the daily roster in grid and table formats
+
+## Personnel and organization
+
+- Manage officers and import personnel data
+- Manage teams and team membership views
+- Configure master posts, checkpoints, and wards
+- Manage application users
+
+## Vehicles and support tools
+
+- Track vehicles and operational availability
+- Import and update fleet records
+- Track support-tool inventory and statistics
+- Assign equipment to operational checkpoints
+
+## System configuration
+
+- Manage shift templates
+- Configure checkpoint tool requirements
+- Maintain system-level settings used by roster workflows
+
+## API integration
+
+The frontend uses service adapters, TanStack Query hooks, and an Axios client generated from `openapi.json`. `npm run gen-api` attempts to refresh the contract from the live NestJS backend and uses the committed specification as an offline fallback.
