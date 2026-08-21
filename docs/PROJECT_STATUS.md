@@ -1,24 +1,35 @@
 # Project Status
 
-Last Updated: 2026-02-07
+Last updated: 2026-08-21
 
-## Project Health
-- **Build System**: Next.js 15 (App Router).
-- **Language**: TypeScript.
-- **Styling**: Tailwind CSS + `shadcn/ui`.
-- **State Management**: Zustand.
+## Project health
 
-## Module Status
+- **Framework:** Next.js 15 App Router with TypeScript
+- **UI:** Ant Design, Tailwind CSS, and Radix UI primitives
+- **API integration:** Axios plus an OpenAPI-generated typed client
+- **Server state:** TanStack Query
+- **Client state:** Zustand
+- **Backend:** NestJS API at `http://localhost:8080` by default
+
+## Module status
 
 | Module | Status | Notes |
-| :--- | :--- | :--- |
-| **Authentication** | 🟡 In Progress | `src/store/authStore.ts` exists. Login page structure exists in `src/app/(public)/login`. |
-| **Dashboard** | 🟢 Implemented | `src/app/page.tsx` (Legacy) and `src/app/(dashboard)/dashboard` exist. `dashboardService` is implemented. |
-| **Roster Management** | 🔴 Missing / Planned | `src/app/(dashboard)/dashboard/roster` directory exists. **CRITICAL**: `src/store/useRosterStore.ts` referenced in README is missing. |
-| **Personnel** | ⚪ Placeholder | `src/app/(dashboard)/dashboard/personnel` structure exists. |
-| **Vehicles** | ⚪ Placeholder | `src/app/(dashboard)/dashboard/vehicles` structure exists. |
-| **Tools** | ⚪ Placeholder | `src/app/(dashboard)/dashboard/tools` structure exists. |
+| --- | --- | --- |
+| Authentication | Implemented | Login, logout, auth initialization, and protected routes |
+| Dashboard | Implemented | Readiness summary, operational statistics, and activity data |
+| Daily roster | Implemented | Assignments, availability, shift editing, posts, tools, and vehicles |
+| Personnel | Implemented | Officer listing, create/edit flows, and import UI |
+| Teams | Implemented | Team management and team-based roster views |
+| Posts and checkpoints | Implemented | Master posts, checkpoint configuration, and ward management |
+| Vehicles | Implemented | Fleet listing, forms, cards, availability, and import UI |
+| Support tools | Implemented | Tool inventory, assignment, forms, statistics, and import UI |
+| Administration | Implemented | User, shift-template, and system-setting screens |
+| Automated tests | Planned | No maintained unit or end-to-end suite is currently included |
+| Public deployment | Planned | Local development is supported; no public production URL is documented yet |
 
-## Known Issues / Discrepancies
-1.  **Missing Global State**: The `README.md` mentions `store/useRosterStore.ts` for filtering/assignment logic, but this file is not present in `src/store`. Only `authStore.ts` was found.
-2.  **API Integration**: `dashboardService.ts` contains fallback logic for 404s, indicating the backend API might not be fully ready or integrated for all endpoints.
+## Current priorities
+
+1. Add automated tests around authentication, roster assignments, and management forms.
+2. Add CI checks for linting and production builds.
+3. Publish a safe demonstration environment with non-sensitive sample data.
+4. Add screenshots or a short walkthrough to the repository documentation.
