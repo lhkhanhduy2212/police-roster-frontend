@@ -12,6 +12,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { Team } from "@/types";
 import { QUERY_KEYS } from "@/constants/query-keys";
 import { logger } from "@/utils/logger";
+import { canManageMasterData } from "@/lib/permissions";
+import { useAuthStore } from "@/store/authStore";
 
 type DialogState = {
   open: boolean;
@@ -27,6 +29,8 @@ const DEFAULT_DIALOG_STATE: DialogState = {
 
 export default function PersonnelPage() {
   const queryClient = useQueryClient();
+  const currentRole = useAuthStore((state) => state.user?.role);
+  const canManage = canManageMasterData(currentRole);
   const [dialogState, setDialogState] = useState<DialogState>(
     DEFAULT_DIALOG_STATE,
   );
@@ -98,7 +102,7 @@ export default function PersonnelPage() {
         )}
 
         <TabsContent value="officers" className="mt-6">
-          <OfficerTable searchQuery={searchQuery} />
+          <OfficerTable searchQuery={searchQuery} canManage={canManage} />
         </TabsContent>
 
         <TabsContent value="teams" className="mt-6">
@@ -112,15 +116,17 @@ export default function PersonnelPage() {
                   Danh sách Tổ Công Tác
                 </h2>
               </div>
-              <Button
-                type="button"
-                className="uppercase tracking-wide"
-                onClick={handleCreateTeam}
-              >
-                + Thêm Tổ mới
-              </Button>
+              {canManage && (
+                <Button
+                  type="button"
+                  className="uppercase tracking-wide"
+                  onClick={handleCreateTeam}
+                >
+                  + Thêm Tổ mới
+                </Button>
+              )}
             </div>
-            <TeamTable onSelectTeam={handleEditTeam} />
+            <TeamTable onSelectTeam={handleEditTeam} canManage={canManage} />
           </div>
         </TabsContent>
       </Tabs>
@@ -135,4 +141,3 @@ export default function PersonnelPage() {
     </div>
   );
 }
-

@@ -1,9 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  shiftTemplatesControllerCreateMutation,
   shiftTemplatesControllerFindAllQueryKey,
-  shiftTemplatesControllerRemoveMutation,
-  shiftTemplatesControllerUpdateMutation,
 } from "@/lib/api-gen/@tanstack/react-query.gen";
 import {
   shiftTemplateService,
@@ -37,7 +34,6 @@ export const useCreateShiftTemplate = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...shiftTemplatesControllerCreateMutation(),
     mutationFn: (
       payload: Parameters<typeof shiftTemplateService.createShiftTemplate>[0],
     ) => shiftTemplateService.createShiftTemplate(payload),
@@ -51,7 +47,6 @@ export const useUpdateShiftTemplate = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...shiftTemplatesControllerUpdateMutation(),
     mutationFn: ({
       id,
       payload,
@@ -69,7 +64,6 @@ export const useDeleteShiftTemplate = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...shiftTemplatesControllerRemoveMutation(),
     mutationFn: (id: string) => shiftTemplateService.deleteShiftTemplate(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.shiftTemplates });

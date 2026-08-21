@@ -4,13 +4,18 @@ import {
   supportToolsControllerDownloadImportTemplate,
   supportToolsControllerFindAll,
   supportToolsControllerFindOne,
-  supportToolsControllerImportSupportTools,
   supportToolsControllerRemove,
   supportToolsControllerRevokeEquipmentByIdPost,
   supportToolsControllerUpdate,
 } from "@/lib/api-gen/sdk.gen";
 import { unwrapApiData } from "@/lib/api-gen/helpers";
+import type {
+  CreateSupportToolDto as ApiCreateSupportToolDto,
+  SupportToolResponseDto,
+  UpdateSupportToolDto as ApiUpdateSupportToolDto,
+} from "@/lib/api-gen/types.gen";
 import { logger } from "@/utils/logger";
+import { httpClient } from "./httpClient";
 import type {
   SupportTool,
   CreateSupportToolDto,
@@ -18,6 +23,57 @@ import type {
   QuerySupportToolDto,
   ImportSupportToolsResponse,
 } from "@/types";
+
+const nowIso = () => new Date().toISOString();
+
+const normalizeStatus = (
+  status: SupportToolResponseDto["status"],
+): SupportTool["status"] => (status === "LIQUIDATED" ? "BROKEN" : status);
+
+const normalizeSupportTool = (tool: SupportToolResponseDto): SupportTool => ({
+  id: tool.id,
+  name: tool.name,
+  serialNumber: tool.serialNumber ?? "",
+  md: tool.md ?? null,
+  type: tool.type,
+  status: normalizeStatus(tool.status),
+  storageLocation: tool.storageLocation,
+  storageDetail: tool.storageDetail ?? null,
+  description: tool.description ?? null,
+  createdAt: nowIso(),
+  updatedAt: nowIso(),
+});
+
+const toApiCreatePayload = (
+  payload: CreateSupportToolDto,
+): ApiCreateSupportToolDto => ({
+  name: payload.name,
+  serialNumber: payload.serialNumber,
+  ...(payload.md ? { md: payload.md } : {}),
+  type: payload.type,
+  ...(payload.status ? { status: payload.status } : {}),
+  storageLocation: payload.storageLocation as ApiCreateSupportToolDto["storageLocation"],
+  ...(payload.storageDetail ? { storageDetail: payload.storageDetail } : {}),
+  ...(payload.description ? { description: payload.description } : {}),
+});
+
+const toApiUpdatePayload = (
+  payload: UpdateSupportToolDto,
+): ApiUpdateSupportToolDto => ({
+  ...(payload.name !== undefined ? { name: payload.name } : {}),
+  ...(payload.serialNumber !== undefined ? { serialNumber: payload.serialNumber } : {}),
+  ...(payload.md ? { md: payload.md } : {}),
+  ...(payload.type !== undefined ? { type: payload.type } : {}),
+  ...(payload.status !== undefined ? { status: payload.status } : {}),
+  ...(payload.storageLocation !== undefined
+    ? {
+        storageLocation:
+          payload.storageLocation as ApiUpdateSupportToolDto["storageLocation"],
+      }
+    : {}),
+  ...(payload.storageDetail ? { storageDetail: payload.storageDetail } : {}),
+  ...(payload.description ? { description: payload.description } : {}),
+});
 
 const getSupportTools = async (
   params?: QuerySupportToolDto,
@@ -40,7 +96,9 @@ const getSupportTools = async (
   }
 
   const rawTools = unwrapApiData(data);
-  const result: SupportTool[] = Array.isArray(rawTools) ? rawTools : [];
+  const result: SupportTool[] = Array.isArray(rawTools)
+    ? (rawTools as SupportToolResponseDto[]).map(normalizeSupportTool)
+    : [];
 
   if (process.env.NODE_ENV === "development") {
     logger.debug("supportToolService", "getSupportTools - Unwrapped tools", {
@@ -56,17 +114,17 @@ const getSupportTool = async (id: string): Promise<SupportTool> => {
     path: { id },
     throwOnError: true,
   });
-  return unwrapApiData(data) as SupportTool;
+  return normalizeSupportTool(unwrapApiData(data) as SupportToolResponseDto);
 };
 
 const createSupportTool = async (
   payload: CreateSupportToolDto,
 ): Promise<SupportTool> => {
   const { data } = await supportToolsControllerCreate({
-    body: payload,
+    body: toApiCreatePayload(payload),
     throwOnError: true,
   });
-  return unwrapApiData(data) as SupportTool;
+  return normalizeSupportTool(unwrapApiData(data) as SupportToolResponseDto);
 };
 
 const updateSupportTool = async (
@@ -75,10 +133,10 @@ const updateSupportTool = async (
 ): Promise<SupportTool> => {
   const { data } = await supportToolsControllerUpdate({
     path: { id },
-    body: payload,
+    body: toApiUpdatePayload(payload),
     throwOnError: true,
   });
-  return unwrapApiData(data) as SupportTool;
+  return normalizeSupportTool(unwrapApiData(data) as SupportToolResponseDto);
 };
 
 const deleteSupportTool = async (id: string): Promise<void> => {
@@ -101,10 +159,7 @@ const importSupportTools = async (
   const formData = new FormData();
   formData.append("file", file);
 
-  const { data } = await supportToolsControllerImportSupportTools({
-    body: formData,
-    throwOnError: true,
-  });
+  const { data } = await httpClient.post("/api/support-tools/import", formData);
   return unwrapApiData(data) as ImportSupportToolsResponse;
 };
 
@@ -117,7 +172,7 @@ const assignToolToOfficer = async (
     body: { officerId },
     throwOnError: true,
   });
-  return unwrapApiData(data) as SupportTool;
+  return normalizeSupportTool(unwrapApiData(data) as SupportToolResponseDto);
 };
 
 const revokeTool = async (toolId: string): Promise<SupportTool> => {
@@ -125,7 +180,7 @@ const revokeTool = async (toolId: string): Promise<SupportTool> => {
     path: { id: toolId },
     throwOnError: true,
   });
-  return unwrapApiData(data) as SupportTool;
+  return normalizeSupportTool(unwrapApiData(data) as SupportToolResponseDto);
 };
 
 const getAvailableTools = async (): Promise<SupportTool[]> =>

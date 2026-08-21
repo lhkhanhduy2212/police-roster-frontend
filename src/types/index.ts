@@ -6,6 +6,5 @@ export * from "./roster";
 export * from "./ward";
 export * from "./bch";
 export * from "./organization";
-export * from "./plate-recognition";
 
 

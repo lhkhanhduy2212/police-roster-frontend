@@ -1,9 +1,14 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Menu, ConfigProvider, type MenuProps } from "antd";
-import { menuItems } from "@/constants/menu-items";
+import {
+  filterMenuItemsByRole,
+  menuItems,
+  type AppMenuItem,
+} from "@/constants/menu-items";
+import { useAuthStore } from "@/store/authStore";
 
 type MinimalistSidebarProps = {
   className?: string;
@@ -12,17 +17,22 @@ type MinimalistSidebarProps = {
 export function MinimalistSidebar({ className }: MinimalistSidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const role = useAuthStore((state) => state.user?.role);
   const [openKeys, setOpenKeys] = useState<string[]>([]);
+  const visibleMenuItems = useMemo(
+    () => filterMenuItemsByRole(menuItems, role),
+    [role],
+  );
 
   // Get selected keys based on current path
   const selectedKeys = useMemo(() => {
     const keys: string[] = [];
 
-    const findActiveKey = (items: MenuProps["items"]): void => {
-      items?.forEach((item) => {
+    const findActiveKey = (items: AppMenuItem[]): void => {
+      items.forEach((item) => {
         if (!item) return;
 
-        const menuItem = item as any;
+        const menuItem = item;
         // Skip group items
         if (menuItem.type === "group" && menuItem.children) {
           findActiveKey(menuItem.children);
@@ -70,9 +80,9 @@ export function MinimalistSidebar({ className }: MinimalistSidebarProps) {
       });
     };
 
-    findActiveKey(menuItems);
+    findActiveKey(visibleMenuItems);
     return keys;
-  }, [pathname]);
+  }, [pathname, visibleMenuItems]);
 
   const handleMenuClick: MenuProps["onClick"] = ({ key }) => {
     // Only navigate if the key is a valid route (starts with /)
@@ -130,7 +140,7 @@ export function MinimalistSidebar({ className }: MinimalistSidebarProps) {
         openKeys={openKeys}
         onClick={handleMenuClick}
         onOpenChange={setOpenKeys}
-        items={menuItems}
+        items={visibleMenuItems as MenuProps["items"]}
         className={`minimalist-menu ${className || ""}`}
         style={{
           borderRight: 0,

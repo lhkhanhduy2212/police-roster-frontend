@@ -1,11 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  supportToolsControllerCreateMutation,
   supportToolsControllerFindAllQueryKey,
   supportToolsControllerFindOneQueryKey,
-  supportToolsControllerImportSupportToolsMutation,
-  supportToolsControllerRemoveMutation,
-  supportToolsControllerUpdateMutation,
 } from "@/lib/api-gen/@tanstack/react-query.gen";
 import { supportToolService } from "@/services/supportToolService";
 import { QUERY_KEYS } from "@/constants/query-keys";
@@ -63,7 +59,6 @@ export function useCreateSupportTool() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...supportToolsControllerCreateMutation(),
     mutationFn: (payload: CreateSupportToolDto) =>
       supportToolService.createSupportTool(payload),
     onSuccess: () => {
@@ -76,7 +71,6 @@ export function useUpdateSupportTool() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...supportToolsControllerUpdateMutation(),
     mutationFn: ({
       id,
       payload,
@@ -99,7 +93,6 @@ export function useDeleteSupportTool() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...supportToolsControllerRemoveMutation(),
     mutationFn: (id: string) => supportToolService.deleteSupportTool(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.supportTools] });
@@ -111,7 +104,6 @@ export function useImportSupportTools() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    ...supportToolsControllerImportSupportToolsMutation(),
     mutationFn: (file: File) => supportToolService.importSupportTools(file),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.supportTools] });

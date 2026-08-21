@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AssetsControllerGetAvailableAssetsData, AssetsControllerGetAvailableAssetsErrors, AssetsControllerGetAvailableAssetsResponses, AssetsControllerGetToolByIdData, AssetsControllerGetToolByIdErrors, AssetsControllerGetToolByIdResponses, AssignmentsControllerBulkAssignData, AssignmentsControllerBulkAssignErrors, AssignmentsControllerBulkAssignResponses, AssignmentsControllerGetAssignmentsByTargetData, AssignmentsControllerGetAssignmentsByTargetErrors, AssignmentsControllerGetAssignmentsByTargetResponses, AssignmentsControllerGetAssignmentsData, AssignmentsControllerGetAssignmentsErrors, AssignmentsControllerGetAssignmentsResponses, AuthControllerGetCurrentUserData, AuthControllerGetCurrentUserErrors, AuthControllerGetCurrentUserResponses, AuthControllerLoginData, AuthControllerLoginErrors, AuthControllerLoginResponses, AuthControllerLogoutData, AuthControllerLogoutResponses, ConfigControllerGetPostToolsData, ConfigControllerGetPostToolsErrors, ConfigControllerGetPostToolsResponses, ConfigControllerGetShiftsData, ConfigControllerGetShiftsErrors, ConfigControllerGetShiftsResponses, ConfigControllerSavePostToolsConfigData, ConfigControllerSavePostToolsConfigErrors, ConfigControllerSavePostToolsConfigResponses, DashboardControllerGetSummaryData, DashboardControllerGetSummaryResponses, EquipmentsAliasControllerAssignEquipmentData, EquipmentsAliasControllerAssignEquipmentErrors, EquipmentsAliasControllerAssignEquipmentResponses, EquipmentsAliasControllerRevokeEquipmentData, EquipmentsAliasControllerRevokeEquipmentErrors, EquipmentsAliasControllerRevokeEquipmentResponses, HealthControllerCheckData, HealthControllerCheckErrors, HealthControllerCheckInternalData, HealthControllerCheckInternalResponses, HealthControllerCheckResponses, MasterDataControllerCreateMasterPostData, MasterDataControllerCreateMasterPostErrors, MasterDataControllerCreateMasterPostResponses, MasterDataControllerCreateTeamData, MasterDataControllerCreateTeamErrors, MasterDataControllerCreateTeamResponses, MasterDataControllerCreateWardData, MasterDataControllerCreateWardErrors, MasterDataControllerCreateWardResponses, MasterDataControllerDeleteMasterPostData, MasterDataControllerDeleteMasterPostErrors, MasterDataControllerDeleteMasterPostResponses, MasterDataControllerDeleteTeamData, MasterDataControllerDeleteTeamErrors, MasterDataControllerDeleteTeamResponses, MasterDataControllerDeleteWardData, MasterDataControllerDeleteWardErrors, MasterDataControllerDeleteWardResponses, MasterDataControllerFindAllMasterPostsData, MasterDataControllerFindAllMasterPostsResponses, MasterDataControllerFindAllTeamsData, MasterDataControllerFindAllTeamsResponses, MasterDataControllerFindAllWardsData, MasterDataControllerFindAllWardsResponses, MasterDataControllerFindMasterPostByIdData, MasterDataControllerFindMasterPostByIdErrors, MasterDataControllerFindMasterPostByIdResponses, MasterDataControllerFindOneTeamData, MasterDataControllerFindOneTeamErrors, MasterDataControllerFindOneTeamResponses, MasterDataControllerFindOneWardData, MasterDataControllerFindOneWardErrors, MasterDataControllerFindOneWardResponses, MasterDataControllerReorderMasterPostsData, MasterDataControllerReorderMasterPostsResponses, MasterDataControllerReorderWardsData, MasterDataControllerReorderWardsResponses, MasterDataControllerUpdateMasterPostData, MasterDataControllerUpdateMasterPostErrors, MasterDataControllerUpdateMasterPostResponses, MasterDataControllerUpdateTeamData, MasterDataControllerUpdateTeamErrors, MasterDataControllerUpdateTeamResponses, MasterDataControllerUpdateWardData, MasterDataControllerUpdateWardErrors, MasterDataControllerUpdateWardResponses, OfficersControllerCreateData, OfficersControllerCreateErrors, OfficersControllerCreateResponses, OfficersControllerDownloadImportTemplateData, OfficersControllerDownloadImportTemplateResponses, OfficersControllerFindActiveData, OfficersControllerFindActiveErrors, OfficersControllerFindActiveResponses, OfficersControllerFindAllData, OfficersControllerFindAllResponses, OfficersControllerFindBchData, OfficersControllerFindBchErrors, OfficersControllerFindBchResponses, OfficersControllerFindOneData, OfficersControllerFindOneErrors, OfficersControllerFindOneResponses, OfficersControllerImportOfficersData, OfficersControllerImportOfficersErrors, OfficersControllerImportOfficersResponses, OfficersControllerReactivateData, OfficersControllerReactivateErrors, OfficersControllerReactivateResponses, OfficersControllerRemoveData, OfficersControllerRemoveErrors, OfficersControllerRemovePermanentData, OfficersControllerRemovePermanentErrors, OfficersControllerRemovePermanentResponses, OfficersControllerRemoveResponses, OfficersControllerUpdateData, OfficersControllerUpdateErrors, OfficersControllerUpdateResponses, PlateRecognitionControllerExportOcrDatasetData, PlateRecognitionControllerExportOcrDatasetResponses, PlateRecognitionControllerFindAllData, PlateRecognitionControllerFindAllResponses, PlateRecognitionControllerFindOneData, PlateRecognitionControllerFindOneErrors, PlateRecognitionControllerFindOneResponses, PlateRecognitionControllerReviewData, PlateRecognitionControllerReviewErrors, PlateRecognitionControllerReviewResponses, PlateRecognitionControllerUploadBatchData, PlateRecognitionControllerUploadBatchResponses, PlateRecognitionControllerUploadImageData, PlateRecognitionControllerUploadImageResponses, RosterControllerBulkUpsertData, RosterControllerBulkUpsertErrors, RosterControllerBulkUpsertResponses, RosterControllerCloneScheduleData, RosterControllerCloneScheduleErrors, RosterControllerCloneScheduleResponses, RosterControllerGetRosterData, RosterControllerGetRosterErrors, RosterControllerGetRosterResponses, RosterControllerResolveToolsForShiftData, RosterControllerResolveToolsForShiftErrors, RosterControllerResolveToolsForShiftResponses, RosterControllerSuggestOfficersByCheckpointData, RosterControllerSuggestOfficersByCheckpointErrors, RosterControllerSuggestOfficersByCheckpointResponses, SettingsControllerFindAllData, SettingsControllerFindAllResponses, ShiftTemplatesControllerCreateData, ShiftTemplatesControllerCreateErrors, ShiftTemplatesControllerCreateResponses, ShiftTemplatesControllerFindAllData, ShiftTemplatesControllerFindAllResponses, ShiftTemplatesControllerFindOneData, ShiftTemplatesControllerFindOneErrors, ShiftTemplatesControllerFindOneResponses, ShiftTemplatesControllerRemoveData, ShiftTemplatesControllerRemoveErrors, ShiftTemplatesControllerRemoveResponses, ShiftTemplatesControllerUpdateData, ShiftTemplatesControllerUpdateErrors, ShiftTemplatesControllerUpdateResponses, SupportToolsControllerAssignEquipmentByIdData, SupportToolsControllerAssignEquipmentByIdErrors, SupportToolsControllerAssignEquipmentByIdResponses, SupportToolsControllerAssignEquipmentData, SupportToolsControllerAssignEquipmentErrors, SupportToolsControllerAssignEquipmentResponses, SupportToolsControllerCreateData, SupportToolsControllerCreateErrors, SupportToolsControllerCreateResponses, SupportToolsControllerDownloadImportTemplateData, SupportToolsControllerDownloadImportTemplateResponses, SupportToolsControllerFindAllData, SupportToolsControllerFindAllResponses, SupportToolsControllerFindAvailableData, SupportToolsControllerFindAvailableErrors, SupportToolsControllerFindAvailableResponses, SupportToolsControllerFindOneData, SupportToolsControllerFindOneErrors, SupportToolsControllerFindOneResponses, SupportToolsControllerImportSupportToolsData, SupportToolsControllerImportSupportToolsErrors, SupportToolsControllerImportSupportToolsResponses, SupportToolsControllerRemoveData, SupportToolsControllerRemoveErrors, SupportToolsControllerRemoveResponses, SupportToolsControllerRevokeEquipmentByIdData, SupportToolsControllerRevokeEquipmentByIdErrors, SupportToolsControllerRevokeEquipmentByIdPostData, SupportToolsControllerRevokeEquipmentByIdPostErrors, SupportToolsControllerRevokeEquipmentByIdPostResponses, SupportToolsControllerRevokeEquipmentByIdResponses, SupportToolsControllerRevokeEquipmentData, SupportToolsControllerRevokeEquipmentErrors, SupportToolsControllerRevokeEquipmentResponses, SupportToolsControllerUpdateData, SupportToolsControllerUpdateErrors, SupportToolsControllerUpdateResponses, VehiclesControllerCreateData, VehiclesControllerCreateErrors, VehiclesControllerCreateResponses, VehiclesControllerDownloadImportTemplateData, VehiclesControllerDownloadImportTemplateResponses, VehiclesControllerFindAllData, VehiclesControllerFindAllResponses, VehiclesControllerFindAvailableData, VehiclesControllerFindAvailableErrors, VehiclesControllerFindAvailableResponses, VehiclesControllerFindOneData, VehiclesControllerFindOneErrors, VehiclesControllerFindOneResponses, VehiclesControllerImportVehiclesData, VehiclesControllerImportVehiclesErrors, VehiclesControllerImportVehiclesResponses, VehiclesControllerRemoveData, VehiclesControllerRemoveErrors, VehiclesControllerRemoveResponses, VehiclesControllerUpdateData, VehiclesControllerUpdateErrors, VehiclesControllerUpdateResponses, WardsControllerCreateData, WardsControllerCreateErrors, WardsControllerCreateResponses, WardsControllerFindAllData, WardsControllerFindAllErrors, WardsControllerFindAllResponses, WardsControllerFindOneData, WardsControllerFindOneErrors, WardsControllerFindOneResponses, WardsControllerRemoveData, WardsControllerRemoveErrors, WardsControllerRemoveResponses, WardsControllerReorderData, WardsControllerReorderErrors, WardsControllerReorderResponses, WardsControllerUpdateData, WardsControllerUpdateErrors, WardsControllerUpdateResponses } from './types.gen';
+import type { AssetsControllerGetAvailableAssetsData, AssetsControllerGetAvailableAssetsErrors, AssetsControllerGetAvailableAssetsResponses, AssetsControllerGetToolByIdData, AssetsControllerGetToolByIdErrors, AssetsControllerGetToolByIdResponses, AssignmentsControllerBulkAssignData, AssignmentsControllerBulkAssignErrors, AssignmentsControllerBulkAssignResponses, AssignmentsControllerGetAssignmentsByTargetData, AssignmentsControllerGetAssignmentsByTargetErrors, AssignmentsControllerGetAssignmentsByTargetResponses, AssignmentsControllerGetAssignmentsData, AssignmentsControllerGetAssignmentsErrors, AssignmentsControllerGetAssignmentsResponses, AuthControllerGetCurrentUserData, AuthControllerGetCurrentUserErrors, AuthControllerGetCurrentUserResponses, AuthControllerLoginData, AuthControllerLoginErrors, AuthControllerLoginResponses, AuthControllerLogoutData, AuthControllerLogoutResponses, ConfigControllerGetPostToolsData, ConfigControllerGetPostToolsErrors, ConfigControllerGetPostToolsResponses, ConfigControllerGetShiftsData, ConfigControllerGetShiftsErrors, ConfigControllerGetShiftsResponses, ConfigControllerSavePostToolsConfigData, ConfigControllerSavePostToolsConfigErrors, ConfigControllerSavePostToolsConfigResponses, DashboardControllerGetSummaryData, DashboardControllerGetSummaryResponses, EquipmentsAliasControllerAssignEquipmentData, EquipmentsAliasControllerAssignEquipmentErrors, EquipmentsAliasControllerAssignEquipmentResponses, EquipmentsAliasControllerRevokeEquipmentData, EquipmentsAliasControllerRevokeEquipmentErrors, EquipmentsAliasControllerRevokeEquipmentResponses, HealthControllerCheckData, HealthControllerCheckErrors, HealthControllerCheckInternalData, HealthControllerCheckInternalResponses, HealthControllerCheckResponses, MasterDataControllerCreateMasterPostData, MasterDataControllerCreateMasterPostErrors, MasterDataControllerCreateMasterPostResponses, MasterDataControllerCreateTeamData, MasterDataControllerCreateTeamErrors, MasterDataControllerCreateTeamResponses, MasterDataControllerCreateWardData, MasterDataControllerCreateWardErrors, MasterDataControllerCreateWardResponses, MasterDataControllerDeleteMasterPostData, MasterDataControllerDeleteMasterPostErrors, MasterDataControllerDeleteMasterPostResponses, MasterDataControllerDeleteTeamData, MasterDataControllerDeleteTeamErrors, MasterDataControllerDeleteTeamResponses, MasterDataControllerDeleteWardData, MasterDataControllerDeleteWardErrors, MasterDataControllerDeleteWardResponses, MasterDataControllerFindAllMasterPostsData, MasterDataControllerFindAllMasterPostsResponses, MasterDataControllerFindAllTeamsData, MasterDataControllerFindAllTeamsResponses, MasterDataControllerFindAllWardsData, MasterDataControllerFindAllWardsResponses, MasterDataControllerFindMasterPostByIdData, MasterDataControllerFindMasterPostByIdErrors, MasterDataControllerFindMasterPostByIdResponses, MasterDataControllerFindOneTeamData, MasterDataControllerFindOneTeamErrors, MasterDataControllerFindOneTeamResponses, MasterDataControllerFindOneWardData, MasterDataControllerFindOneWardErrors, MasterDataControllerFindOneWardResponses, MasterDataControllerReorderMasterPostsData, MasterDataControllerReorderMasterPostsResponses, MasterDataControllerReorderWardsData, MasterDataControllerReorderWardsResponses, MasterDataControllerUpdateMasterPostData, MasterDataControllerUpdateMasterPostErrors, MasterDataControllerUpdateMasterPostResponses, MasterDataControllerUpdateTeamData, MasterDataControllerUpdateTeamErrors, MasterDataControllerUpdateTeamResponses, MasterDataControllerUpdateWardData, MasterDataControllerUpdateWardErrors, MasterDataControllerUpdateWardResponses, OfficersControllerCreateData, OfficersControllerCreateErrors, OfficersControllerCreateResponses, OfficersControllerDownloadImportTemplateData, OfficersControllerDownloadImportTemplateResponses, OfficersControllerFindActiveData, OfficersControllerFindActiveErrors, OfficersControllerFindActiveResponses, OfficersControllerFindAllData, OfficersControllerFindAllResponses, OfficersControllerFindBchData, OfficersControllerFindBchErrors, OfficersControllerFindBchResponses, OfficersControllerFindOneData, OfficersControllerFindOneErrors, OfficersControllerFindOneResponses, OfficersControllerImportOfficersData, OfficersControllerImportOfficersErrors, OfficersControllerImportOfficersResponses, OfficersControllerReactivateData, OfficersControllerReactivateErrors, OfficersControllerReactivateResponses, OfficersControllerRemoveData, OfficersControllerRemoveErrors, OfficersControllerRemovePermanentData, OfficersControllerRemovePermanentErrors, OfficersControllerRemovePermanentResponses, OfficersControllerRemoveResponses, OfficersControllerUpdateData, OfficersControllerUpdateErrors, OfficersControllerUpdateResponses, PlateRecognitionBatchControllerCancelData, PlateRecognitionBatchControllerCancelErrors, PlateRecognitionBatchControllerCancelResponses, PlateRecognitionBatchControllerCreateData, PlateRecognitionBatchControllerCreateResponses, PlateRecognitionBatchControllerFindAllData, PlateRecognitionBatchControllerFindAllResponses, PlateRecognitionBatchControllerFindOneData, PlateRecognitionBatchControllerFindOneErrors, PlateRecognitionBatchControllerFindOneResponses, PlateRecognitionBatchControllerGetProgressData, PlateRecognitionBatchControllerGetProgressResponses, PlateRecognitionBatchControllerRemoveData, PlateRecognitionBatchControllerRemoveErrors, PlateRecognitionBatchControllerRemoveResponses, PlateRecognitionBatchControllerRetryFailedData, PlateRecognitionBatchControllerRetryFailedErrors, PlateRecognitionBatchControllerRetryFailedResponses, PlateRecognitionBatchControllerUploadFilesData, PlateRecognitionBatchControllerUploadFilesResponses, PlateRecognitionControllerExportOcrDatasetData, PlateRecognitionControllerExportOcrDatasetResponses, PlateRecognitionControllerFindAllData, PlateRecognitionControllerFindAllResponses, PlateRecognitionControllerFindOneData, PlateRecognitionControllerFindOneErrors, PlateRecognitionControllerFindOneResponses, PlateRecognitionControllerRemoveData, PlateRecognitionControllerRemoveErrors, PlateRecognitionControllerRemoveResponses, PlateRecognitionControllerReviewData, PlateRecognitionControllerReviewErrors, PlateRecognitionControllerReviewResponses, PlateRecognitionControllerUploadBatchData, PlateRecognitionControllerUploadBatchResponses, PlateRecognitionControllerUploadImageData, PlateRecognitionControllerUploadImageResponses, RosterControllerBulkUpsertData, RosterControllerBulkUpsertErrors, RosterControllerBulkUpsertResponses, RosterControllerCloneScheduleData, RosterControllerCloneScheduleErrors, RosterControllerCloneScheduleResponses, RosterControllerGetRosterData, RosterControllerGetRosterErrors, RosterControllerGetRosterResponses, RosterControllerResolveToolsForShiftData, RosterControllerResolveToolsForShiftErrors, RosterControllerResolveToolsForShiftResponses, RosterControllerSuggestOfficersByCheckpointData, RosterControllerSuggestOfficersByCheckpointErrors, RosterControllerSuggestOfficersByCheckpointResponses, SettingsControllerFindAllData, SettingsControllerFindAllResponses, ShiftTemplatesControllerCreateData, ShiftTemplatesControllerCreateErrors, ShiftTemplatesControllerCreateResponses, ShiftTemplatesControllerFindAllData, ShiftTemplatesControllerFindAllResponses, ShiftTemplatesControllerFindOneData, ShiftTemplatesControllerFindOneErrors, ShiftTemplatesControllerFindOneResponses, ShiftTemplatesControllerRemoveData, ShiftTemplatesControllerRemoveErrors, ShiftTemplatesControllerRemoveResponses, ShiftTemplatesControllerUpdateData, ShiftTemplatesControllerUpdateErrors, ShiftTemplatesControllerUpdateResponses, SupportToolsControllerAssignEquipmentByIdData, SupportToolsControllerAssignEquipmentByIdErrors, SupportToolsControllerAssignEquipmentByIdResponses, SupportToolsControllerAssignEquipmentData, SupportToolsControllerAssignEquipmentErrors, SupportToolsControllerAssignEquipmentResponses, SupportToolsControllerCreateData, SupportToolsControllerCreateErrors, SupportToolsControllerCreateResponses, SupportToolsControllerDownloadImportTemplateData, SupportToolsControllerDownloadImportTemplateResponses, SupportToolsControllerFindAllData, SupportToolsControllerFindAllResponses, SupportToolsControllerFindAvailableData, SupportToolsControllerFindAvailableErrors, SupportToolsControllerFindAvailableResponses, SupportToolsControllerFindOneData, SupportToolsControllerFindOneErrors, SupportToolsControllerFindOneResponses, SupportToolsControllerImportSupportToolsData, SupportToolsControllerImportSupportToolsErrors, SupportToolsControllerImportSupportToolsResponses, SupportToolsControllerRemoveData, SupportToolsControllerRemoveErrors, SupportToolsControllerRemoveResponses, SupportToolsControllerRevokeEquipmentByIdData, SupportToolsControllerRevokeEquipmentByIdErrors, SupportToolsControllerRevokeEquipmentByIdPostData, SupportToolsControllerRevokeEquipmentByIdPostErrors, SupportToolsControllerRevokeEquipmentByIdPostResponses, SupportToolsControllerRevokeEquipmentByIdResponses, SupportToolsControllerRevokeEquipmentData, SupportToolsControllerRevokeEquipmentErrors, SupportToolsControllerRevokeEquipmentResponses, SupportToolsControllerUpdateData, SupportToolsControllerUpdateErrors, SupportToolsControllerUpdateResponses, UsersControllerCreateData, UsersControllerCreateResponses, UsersControllerFindAllData, UsersControllerFindAllResponses, UsersControllerFindAvailableOfficersData, UsersControllerFindAvailableOfficersResponses, UsersControllerFindOneData, UsersControllerFindOneResponses, UsersControllerRemoveData, UsersControllerRemoveResponses, UsersControllerUpdateData, UsersControllerUpdateResponses, VehiclesControllerCreateData, VehiclesControllerCreateErrors, VehiclesControllerCreateResponses, VehiclesControllerDownloadImportTemplateData, VehiclesControllerDownloadImportTemplateResponses, VehiclesControllerFindAllData, VehiclesControllerFindAllResponses, VehiclesControllerFindAvailableData, VehiclesControllerFindAvailableErrors, VehiclesControllerFindAvailableResponses, VehiclesControllerFindOneData, VehiclesControllerFindOneErrors, VehiclesControllerFindOneResponses, VehiclesControllerImportVehiclesData, VehiclesControllerImportVehiclesErrors, VehiclesControllerImportVehiclesResponses, VehiclesControllerRemoveData, VehiclesControllerRemoveErrors, VehiclesControllerRemoveResponses, VehiclesControllerUpdateData, VehiclesControllerUpdateErrors, VehiclesControllerUpdateResponses, WardsControllerCreateData, WardsControllerCreateErrors, WardsControllerCreateResponses, WardsControllerFindAllData, WardsControllerFindAllErrors, WardsControllerFindAllResponses, WardsControllerFindOneData, WardsControllerFindOneErrors, WardsControllerFindOneResponses, WardsControllerRemoveData, WardsControllerRemoveErrors, WardsControllerRemoveResponses, WardsControllerReorderData, WardsControllerReorderErrors, WardsControllerReorderResponses, WardsControllerUpdateData, WardsControllerUpdateErrors, WardsControllerUpdateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -903,6 +903,83 @@ export const assignmentsControllerBulkAssign = <ThrowOnError extends boolean = f
 });
 
 /**
+ * List plate recognition batches
+ */
+export const plateRecognitionBatchControllerFindAll = <ThrowOnError extends boolean = false>(options?: Options<PlateRecognitionBatchControllerFindAllData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerFindAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<PlateRecognitionBatchControllerFindAllResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/plate-recognition/batches',
+    ...options
+});
+
+/**
+ * Create a new plate recognition batch
+ */
+export const plateRecognitionBatchControllerCreate = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerCreateData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerCreateResponses, unknown, ThrowOnError> => (options.client ?? client).post<PlateRecognitionBatchControllerCreateResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/plate-recognition/batches',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get batch processing progress
+ */
+export const plateRecognitionBatchControllerGetProgress = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerGetProgressData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerGetProgressResponses, unknown, ThrowOnError> => (options.client ?? client).get<PlateRecognitionBatchControllerGetProgressResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/plate-recognition/batches/{batchId}/progress',
+    ...options
+});
+
+/**
+ * Cancel a queued or failed plate recognition batch
+ */
+export const plateRecognitionBatchControllerCancel = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerCancelData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerCancelResponses, PlateRecognitionBatchControllerCancelErrors, ThrowOnError> => (options.client ?? client).patch<PlateRecognitionBatchControllerCancelResponses, PlateRecognitionBatchControllerCancelErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/plate-recognition/batches/{batchId}/cancel',
+    ...options
+});
+
+/**
+ * Retry failed unreviewed files in a plate recognition batch
+ */
+export const plateRecognitionBatchControllerRetryFailed = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerRetryFailedData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerRetryFailedResponses, PlateRecognitionBatchControllerRetryFailedErrors, ThrowOnError> => (options.client ?? client).post<PlateRecognitionBatchControllerRetryFailedResponses, PlateRecognitionBatchControllerRetryFailedErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/plate-recognition/batches/{batchId}/retry-failed',
+    ...options
+});
+
+/**
+ * Delete a plate recognition batch and its results
+ */
+export const plateRecognitionBatchControllerRemove = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerRemoveData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerRemoveResponses, PlateRecognitionBatchControllerRemoveErrors, ThrowOnError> => (options.client ?? client).delete<PlateRecognitionBatchControllerRemoveResponses, PlateRecognitionBatchControllerRemoveErrors, ThrowOnError>({ url: '/api/plate-recognition/batches/{batchId}', ...options });
+
+/**
+ * Get plate recognition batch by ID
+ */
+export const plateRecognitionBatchControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerFindOneData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerFindOneResponses, PlateRecognitionBatchControllerFindOneErrors, ThrowOnError> => (options.client ?? client).get<PlateRecognitionBatchControllerFindOneResponses, PlateRecognitionBatchControllerFindOneErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/api/plate-recognition/batches/{batchId}',
+    ...options
+});
+
+/**
+ * Upload folder images to a batch (async processing, max 100 per request)
+ */
+export const plateRecognitionBatchControllerUploadFiles = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionBatchControllerUploadFilesData, ThrowOnError>): RequestResult<PlateRecognitionBatchControllerUploadFilesResponses, unknown, ThrowOnError> => (options.client ?? client).post<PlateRecognitionBatchControllerUploadFilesResponses, unknown, ThrowOnError>({
+    ...formDataBodySerializer,
+    responseType: 'json',
+    url: '/api/plate-recognition/batches/{batchId}/files',
+    ...options,
+    headers: {
+        'Content-Type': null,
+        ...options.headers
+    }
+});
+
+/**
  * List plate recognition results
  */
 export const plateRecognitionControllerFindAll = <ThrowOnError extends boolean = false>(options?: Options<PlateRecognitionControllerFindAllData, ThrowOnError>): RequestResult<PlateRecognitionControllerFindAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<PlateRecognitionControllerFindAllResponses, unknown, ThrowOnError>({
@@ -948,6 +1025,11 @@ export const plateRecognitionControllerReview = <ThrowOnError extends boolean = 
 });
 
 /**
+ * Delete a plate recognition result
+ */
+export const plateRecognitionControllerRemove = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionControllerRemoveData, ThrowOnError>): RequestResult<PlateRecognitionControllerRemoveResponses, PlateRecognitionControllerRemoveErrors, ThrowOnError> => (options.client ?? client).delete<PlateRecognitionControllerRemoveResponses, PlateRecognitionControllerRemoveErrors, ThrowOnError>({ url: '/api/plate-recognition/{id}', ...options });
+
+/**
  * Get plate recognition result by ID
  */
 export const plateRecognitionControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<PlateRecognitionControllerFindOneData, ThrowOnError>): RequestResult<PlateRecognitionControllerFindOneResponses, PlateRecognitionControllerFindOneErrors, ThrowOnError> => (options.client ?? client).get<PlateRecognitionControllerFindOneResponses, PlateRecognitionControllerFindOneErrors, ThrowOnError>({
@@ -965,6 +1047,68 @@ export const plateRecognitionControllerUploadImage = <ThrowOnError extends boole
     ...options,
     headers: {
         'Content-Type': null,
+        ...options.headers
+    }
+});
+
+/**
+ * List user accounts
+ */
+export const usersControllerFindAll = <ThrowOnError extends boolean = false>(options?: Options<UsersControllerFindAllData, ThrowOnError>): RequestResult<UsersControllerFindAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<UsersControllerFindAllResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/users',
+    ...options
+});
+
+/**
+ * Create user account
+ */
+export const usersControllerCreate = <ThrowOnError extends boolean = false>(options: Options<UsersControllerCreateData, ThrowOnError>): RequestResult<UsersControllerCreateResponses, unknown, ThrowOnError> => (options.client ?? client).post<UsersControllerCreateResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/users',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List active officers that do not have an account
+ */
+export const usersControllerFindAvailableOfficers = <ThrowOnError extends boolean = false>(options?: Options<UsersControllerFindAvailableOfficersData, ThrowOnError>): RequestResult<UsersControllerFindAvailableOfficersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<UsersControllerFindAvailableOfficersResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/users/available-officers',
+    ...options
+});
+
+/**
+ * Delete user account only
+ */
+export const usersControllerRemove = <ThrowOnError extends boolean = false>(options: Options<UsersControllerRemoveData, ThrowOnError>): RequestResult<UsersControllerRemoveResponses, unknown, ThrowOnError> => (options.client ?? client).delete<UsersControllerRemoveResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/users/{id}',
+    ...options
+});
+
+/**
+ * Get user account by ID
+ */
+export const usersControllerFindOne = <ThrowOnError extends boolean = false>(options: Options<UsersControllerFindOneData, ThrowOnError>): RequestResult<UsersControllerFindOneResponses, unknown, ThrowOnError> => (options.client ?? client).get<UsersControllerFindOneResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/users/{id}',
+    ...options
+});
+
+/**
+ * Update user account
+ */
+export const usersControllerUpdate = <ThrowOnError extends boolean = false>(options: Options<UsersControllerUpdateData, ThrowOnError>): RequestResult<UsersControllerUpdateResponses, unknown, ThrowOnError> => (options.client ?? client).patch<UsersControllerUpdateResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/users/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
         ...options.headers
     }
 });

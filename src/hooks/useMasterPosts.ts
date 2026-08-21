@@ -50,10 +50,11 @@ const FALLBACK_MASTER_POSTS: MasterPost[] = [
 
 type UseMasterPostsOptions = {
   type?: PostType | PostType[];
+  enabled?: boolean;
 };
 
 export const useMasterPosts = (options?: UseMasterPostsOptions) => {
-  const { type } = options ?? {};
+  const { type, enabled = true } = options ?? {};
   
   // Normalize type to array for consistent query key
   const typeKey = Array.isArray(type) ? type.sort().join(',') : type;
@@ -61,6 +62,7 @@ export const useMasterPosts = (options?: UseMasterPostsOptions) => {
   const query = useQuery({
     queryKey: [...QUERY_KEYS.masterPosts, { type: typeKey }],
     queryFn: () => masterPostService.getMasterPosts(type),
+    enabled,
   });
 
   useEffect(() => {
@@ -95,4 +97,3 @@ export const useMasterPosts = (options?: UseMasterPostsOptions) => {
     refetch: query.refetch,
   };
 };
-

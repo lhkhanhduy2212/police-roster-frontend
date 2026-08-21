@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useAuthStore } from "@/store/authStore";
 import { cn } from "@/utils/cn";
+import { Badge } from "@/components/ui/badge";
+import { ROLE_BADGE_VARIANTS, ROLE_LABELS } from "@/lib/permissions";
 
 // Memoized AppHeader to prevent unnecessary re-renders when parent re-renders
 // Only re-renders when user state from authStore changes
@@ -36,10 +38,18 @@ export const AppHeader = memo(function AppHeader() {
       <div className="flex items-center gap-4 text-sm">
         {user ? (
           <>
-            <p className="text-white/90">
-              Xin chào,{" "}
-              <span className="font-semibold text-white">{user.fullName}</span>
-            </p>
+            <div className="flex flex-wrap items-center gap-2 text-white/90">
+              <span>
+                Xin chào,{" "}
+                <span className="font-semibold text-white">{user.fullName}</span>
+              </span>
+              <Badge
+                variant={ROLE_BADGE_VARIANTS[user.role]}
+                className="bg-white/15 text-white ring-1 ring-white/25"
+              >
+                {ROLE_LABELS[user.role]}
+              </Badge>
+            </div>
             <Link
               href="/logout"
               className={cn(

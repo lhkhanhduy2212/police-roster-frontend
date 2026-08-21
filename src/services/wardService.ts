@@ -5,6 +5,7 @@ import {
   wardsControllerUpdate,
 } from "@/lib/api-gen/sdk.gen";
 import { unwrapApiData } from "@/lib/api-gen/helpers";
+import type { CreateWardDto, UpdateWardDto } from "@/lib/api-gen/types.gen";
 import type { Ward } from "@/types";
 import { logger } from "@/utils/logger";
 import { httpClient } from "./httpClient";
@@ -134,6 +135,20 @@ type WardPayload = {
   managingBchId?: string;
 };
 
+const toCreateWardDto = (payload: WardPayload): CreateWardDto => ({
+  name: payload.name,
+  ...(payload.description ? { description: payload.description } : {}),
+  ...(payload.managingTeamId ? { managingTeamId: payload.managingTeamId } : {}),
+  ...(payload.managingBchId ? { managingBchId: payload.managingBchId } : {}),
+});
+
+const toUpdateWardDto = (payload: WardPayload): UpdateWardDto => ({
+  ...(payload.name !== undefined ? { name: payload.name } : {}),
+  ...(payload.description ? { description: payload.description } : {}),
+  ...(payload.managingTeamId ? { managingTeamId: payload.managingTeamId } : {}),
+  ...(payload.managingBchId ? { managingBchId: payload.managingBchId } : {}),
+});
+
 const getWards = async (): Promise<Ward[]> => {
   try {
     // Backend endpoint: GET /api/wards (full CRUD controller)
@@ -215,7 +230,7 @@ const getWards = async (): Promise<Ward[]> => {
 
 const createWard = async (payload: WardPayload): Promise<void> => {
   await wardsControllerCreate({
-    body: payload,
+    body: toCreateWardDto(payload),
     throwOnError: true,
   });
 };
@@ -232,7 +247,7 @@ const updateWard = async (id: string, payload: WardPayload): Promise<void> => {
   }
   await wardsControllerUpdate({
     path: { id },
-    body: payload,
+    body: toUpdateWardDto(payload),
     throwOnError: true,
   });
 };
@@ -278,4 +293,3 @@ export const wardService = {
   deleteWard,
   reorderWards,
 };
-

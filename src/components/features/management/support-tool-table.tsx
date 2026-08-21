@@ -11,7 +11,6 @@ import { formatHolderLocation, getStatusLabel } from "@/constants/mappings";
 import { 
   renderHolderLocationColumn, 
   renderLocationStatusColumn,
-  getStatusConfig,
   type LocationInfo 
 } from "@/utils/table-renderers";
 import { Popconfirm, Tooltip } from "antd";

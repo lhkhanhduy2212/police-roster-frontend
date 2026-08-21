@@ -27,10 +27,11 @@ import { useState } from "react";
 
 type TeamTableProps = {
   onSelectTeam?: (team: Team) => void;
+  canManage?: boolean;
 };
 
 export function TeamTable(props: TeamTableProps = {}) {
-  const { onSelectTeam } = props;
+  const { onSelectTeam, canManage = true } = props;
   const { teams, loading, error } = useTeams();
   const { officers } = useOfficers();
   const queryClient = useQueryClient();
@@ -163,7 +164,7 @@ export function TeamTable(props: TeamTableProps = {}) {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-center gap-2">
-                        {onSelectTeam && (
+                        {canManage && onSelectTeam && (
                           <button
                             type="button"
                             className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100"
@@ -173,15 +174,17 @@ export function TeamTable(props: TeamTableProps = {}) {
                             <Pencil className="h-4 w-4" />
                           </button>
                         )}
-                        <button
-                          type="button"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 disabled:opacity-40"
-                          onClick={() => handleDeleteClick(team)}
-                          disabled={isDeleting}
-                          title="Xóa tổ"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                        {canManage && (
+                          <button
+                            type="button"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 disabled:opacity-40"
+                            onClick={() => handleDeleteClick(team)}
+                            disabled={isDeleting}
+                            title="Xóa tổ"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

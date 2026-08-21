@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SupportTool, SupportToolType, SupportToolStatus } from "@/types";
 import { SupportToolTable } from "@/components/features/management/support-tool-table";
@@ -19,11 +20,34 @@ import { showToast, showApiError } from "@/utils/toast";
 import { MESSAGES } from "@/constants/messages";
 import { App } from "antd";
 import { logger } from "@/utils/logger";
-import { SupportToolFormDialog } from "@/components/features/management/support-tool-form-dialog";
-import { SupportToolImportDialog } from "@/components/features/management/support-tool-import-dialog";
-import { AssignToolDialog } from "@/components/features/management/assign-tool-dialog";
 import { STORAGE_LOCATIONS } from "@/constants/master-data";
 import { getWarehouseLabel } from "@/constants/mappings";
+import { canManageMasterData } from "@/lib/permissions";
+import { useAuthStore } from "@/store/authStore";
+
+const SupportToolFormDialog = dynamic(
+  () =>
+    import("@/components/features/management/support-tool-form-dialog").then(
+      (module) => module.SupportToolFormDialog,
+    ),
+  { ssr: false },
+);
+
+const SupportToolImportDialog = dynamic(
+  () =>
+    import("@/components/features/management/support-tool-import-dialog").then(
+      (module) => module.SupportToolImportDialog,
+    ),
+  { ssr: false },
+);
+
+const AssignToolDialog = dynamic(
+  () =>
+    import("@/components/features/management/assign-tool-dialog").then(
+      (module) => module.AssignToolDialog,
+    ),
+  { ssr: false },
+);
 
 const TOOL_TYPE_OPTIONS: { value: SupportToolType | "ALL"; label: string }[] = [
   { value: "ALL", label: "Tất cả" },
@@ -51,6 +75,8 @@ const STATUS_OPTIONS: { value: LocationStatusFilter; label: string }[] = [
 export default function ToolsPage() {
   const { message } = App.useApp();
   const queryClient = useQueryClient();
+  const currentRole = useAuthStore((state) => state.user?.role);
+  const canManage = canManageMasterData(currentRole);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<SupportToolType | "ALL">("ALL");
   const [statusFilter, setStatusFilter] = useState<LocationStatusFilter>("ALL");
@@ -69,9 +95,9 @@ export default function ToolsPage() {
     data: tools = [],
     isLoading,
     error,
-  } = useQuery({
+  } = useQuery<SupportTool[]>({
     queryKey: ["support-tools"],
-    queryFn: supportToolService.getSupportTools,
+    queryFn: () => supportToolService.getSupportTools(),
   });
 
   // Handle revoke tool (return to warehouse)
@@ -178,9 +204,7 @@ export default function ToolsPage() {
     },
     onSuccess: () => {
       showToast.success(MESSAGES.SUCCESS.DELETE);
-      // Invalidate and refetch immediately
       queryClient.invalidateQueries({ queryKey: ["support-tools"] });
-      queryClient.refetchQueries({ queryKey: ["support-tools"] });
     },
     onError: (error) => {
       showApiError(error);
@@ -215,9 +239,7 @@ export default function ToolsPage() {
   };
 
   const handleDialogSuccess = () => {
-    // Invalidate and refetch tools data
     queryClient.invalidateQueries({ queryKey: ["support-tools"] });
-    // Toast is shown in the dialog component, no need to show here
     handleDialogClose();
   };
 
@@ -330,19 +352,23 @@ export default function ToolsPage() {
         tools={filteredTools}
         loading={isLoading}
         error={error ? "Không thể tải danh sách công cụ hỗ trợ. Vui lòng kiểm tra kết nối và thử lại." : null}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onCreate={handleCreate}
-        onImport={() => setIsImportDialogOpen(true)}
-        onQuickAssign={(tool) => {
-          setToolToAssign(tool);
-          setIsAssignDialogOpen(true);
-        }}
+        onEdit={canManage ? handleEdit : undefined}
+        onDelete={canManage ? handleDelete : undefined}
+        onCreate={canManage ? handleCreate : undefined}
+        onImport={canManage ? () => setIsImportDialogOpen(true) : undefined}
+        onQuickAssign={
+          canManage
+            ? (tool) => {
+                setToolToAssign(tool);
+                setIsAssignDialogOpen(true);
+              }
+            : undefined
+        }
         onViewHistory={(tool) => {
           // TODO: Implement history view dialog
           showToast.info(`Xem lịch sử: ${tool.name || tool.serialNumber}`);
         }}
-        onRevoke={handleRevoke}
+        onRevoke={canManage ? handleRevoke : undefined}
       />
 
       {/* Support Tool Form Dialog */}
@@ -360,7 +386,6 @@ export default function ToolsPage() {
         onClose={() => setIsImportDialogOpen(false)}
         onSuccess={() => {
           queryClient.invalidateQueries({ queryKey: ["support-tools"] });
-          queryClient.refetchQueries({ queryKey: ["support-tools"] });
         }}
       />
 
@@ -374,7 +399,6 @@ export default function ToolsPage() {
         }}
         onSuccess={() => {
           queryClient.invalidateQueries({ queryKey: ["support-tools"] });
-          queryClient.refetchQueries({ queryKey: ["support-tools"] });
         }}
       />
     </div>

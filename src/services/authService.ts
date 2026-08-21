@@ -13,6 +13,7 @@ type LoginPayload = {
 };
 
 type LoginResponse = {
+  id?: string;
   accessToken: string;
   userId: string;
   username: string;
@@ -22,6 +23,14 @@ type LoginResponse = {
 };
 
 const ACCESS_TOKEN_KEY = "accessToken";
+
+const toAccount = (data: LoginResponse): Account => ({
+  id: data.id ?? data.userId,
+  username: data.username,
+  fullName: data.fullName || data.username,
+  role: data.role as Account["role"],
+  officerId: data.officerId,
+});
 
 const login = async (payload: LoginPayload) => {
   const { data } = await authControllerLogin({
@@ -36,15 +45,7 @@ const login = async (payload: LoginPayload) => {
     logger.info("authService", "TOKEN_STORED", { hasToken: !!loginData.accessToken });
   }
 
-  const account: Account = {
-    id: loginData.userId,
-    username: loginData.username,
-    fullName: loginData.fullName || loginData.username,
-    role: loginData.role as Account["role"],
-    officerId: loginData.officerId,
-  };
-
-  return account;
+  return toAccount(loginData);
 };
 
 const logout = async () => {
@@ -75,7 +76,7 @@ export const clearAccessToken = (): void => {
 const getCurrentUser = async () => {
   try {
     const { data } = await authControllerGetCurrentUser({ throwOnError: true });
-    return unwrapApiData(data) as Account;
+    return toAccount(unwrapApiData(data) as LoginResponse);
   } catch (error) {
     const status = (error as { response?: { status?: number } })?.response?.status;
     if (status === 404) {

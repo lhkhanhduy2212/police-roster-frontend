@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { parseISO, format } from "date-fns";
 import { Button as AntButton, App } from "antd";
@@ -8,14 +9,28 @@ import ThunderboltOutlined from "@ant-design/icons/ThunderboltOutlined";
 import type { MasterPost, PatrolAssignment, ShiftConfig } from "@/types";
 import { DateNavigator } from "@/components/features/roster/date-navigator";
 import { TeamRosterContainer } from "@/components/features/roster/team-roster-container";
-import { AssignmentDialog } from "@/components/features/roster/assignment-dialog";
-import { SquadAssignmentModal } from "@/components/features/roster/squad-assignment-modal";
 import { VI_POLICE_TEXT } from "@/constants/locales/vi-police";
 import { useTeams } from "@/hooks/useTeams";
 import { useOfficers } from "@/hooks/useOfficers";
 import { useVehicles } from "@/hooks/useVehicles";
 import { useMasterPosts } from "@/hooks/useMasterPosts";
 import { useQueryClient } from "@tanstack/react-query";
+
+const AssignmentDialog = dynamic(
+  () =>
+    import("@/components/features/roster/assignment-dialog").then(
+      (module) => module.AssignmentDialog,
+    ),
+  { ssr: false },
+);
+
+const SquadAssignmentModal = dynamic(
+  () =>
+    import("@/components/features/roster/squad-assignment-modal").then(
+      (module) => module.SquadAssignmentModal,
+    ),
+  { ssr: false },
+);
 
 type DialogContext = {
   date: string;
@@ -77,10 +92,31 @@ export default function RosterPage() {
   const dateString = useMemo(() => format(selectedDate, "yyyy-MM-dd"), [selectedDate]);
 
   // Fetch teams, officers, vehicles, and posts for squad assignment
+  const shouldLoadTeamResources = Boolean(activeTeamId);
   const { teams } = useTeams();
-  const { officers: allOfficers } = useOfficers({ status: "ACTIVE" });
-  const { vehicles: allVehicles } = useVehicles();
-  const { posts: allPosts } = useMasterPosts();
+  const { officers: allOfficers } = useOfficers({
+    status: "ACTIVE",
+    enabled: shouldLoadTeamResources,
+  });
+  const { vehicles: allVehicles } = useVehicles({
+    enabled: shouldLoadTeamResources,
+  });
+  const { posts: allPosts } = useMasterPosts({
+    enabled: shouldLoadTeamResources,
+  });
+
+  const allOfficerOptions = useMemo(
+    () =>
+      allOfficers.map((officer) => ({
+        id: officer.id,
+        name: officer.fullName,
+        fullName: officer.fullName,
+        rank: officer.position,
+        position: officer.position,
+        teamId: officer.teamId,
+      })),
+    [allOfficers],
+  );
 
   // Get active team name for button
   const activeTeamName = useMemo(() => {
@@ -96,7 +132,12 @@ export default function RosterPage() {
       .filter((officer) => officer.teamId === activeTeamId)
       .map((officer) => ({
         id: officer.id,
+        fullName: officer.fullName,
         name: officer.fullName,
+        teamId: officer.teamId,
+        teamName: officer.teamName,
+        position: officer.position,
+        status: officer.status,
         rank: officer.position || "MEMBER",
       }));
   }, [allOfficers, activeTeamId]);
@@ -180,7 +221,7 @@ export default function RosterPage() {
           setDialogContext(payload);
         }}
         onTeamChange={setActiveTeamId}
-        allOfficers={allOfficers}
+        allOfficers={allOfficerOptions}
         allVehicles={allVehicles}
       />
 

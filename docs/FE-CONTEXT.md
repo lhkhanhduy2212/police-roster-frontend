@@ -37,8 +37,6 @@ src/
 │       ├── vehicles/             # Phương tiện tuần tra
 │       ├── tools/                # Kho CCHT
 │       ├── checkpoint-ward/      # Chốt + Phường
-│       ├── plate-recognition/    # Nhận diện biển số (OCR)
-│       │   └── review/           # Batch review tuần tự (PENDING)
 │       ├── teams/                # (không có trong menu)
 │       ├── posts/                # (không có trong menu)
 │       └── settings/
@@ -47,7 +45,7 @@ src/
 │
 ├── components/
 │   ├── common/                   # Layout, sidebar, ProtectedRoute
-│   ├── features/                 # auth, dashboard, management, roster, plate-recognition
+│   ├── features/                 # auth, dashboard, management, roster
 │   └── ui/                       # shadcn/ui primitives
 │
 ├── constants/                    # menu-items, query-keys, locales
@@ -180,7 +178,6 @@ useQuery({
 | `supportToolService` | `supportToolsController*` |
 | `shiftTemplateService` | `shiftTemplatesController*` |
 | `bchService` | `officersControllerFindBch` |
-| `plateRecognitionService` | `plateRecognitionController*` |
 
 ### Legacy (không dùng)
 
@@ -201,8 +198,6 @@ useQuery({
 | `/dashboard/vehicles` | `VehiclesPage` | `useVehicles` |
 | `/dashboard/tools` | Tools CRUD + import | `useSupportTools` (một phần inline query) |
 | `/dashboard/checkpoint-ward` | `PostManagementPage`, `WardManagementPage` | `useMasterPosts`, `useWards` |
-| `/dashboard/plate-recognition` | `PlateRecognitionPage` | `usePlateRecognitionList`, `useReviewQueue` |
-| `/dashboard/plate-recognition/review` | `PlateBatchReviewPage` | `useBatchReview`, `usePlateRecognitionDetail` |
 | `/dashboard/settings/shifts` | `ShiftTemplatePage` | `useShiftTemplates` |
 | `/dashboard/settings/checkpoints` | `CheckpointToolConfigPage` | `useSystemSettings` |
 | `/dashboard/teams` | `TeamManagementPage` | ⚠️ Không có trong menu |
@@ -336,28 +331,6 @@ Khi sửa file A, kiểm tra file B:
 | `constants/query-keys.ts` | Hooks dùng manual keys |
 | `lib/api-client.config.ts` | Toàn bộ api-gen client |
 | `providers/query-client-provider.tsx` | Cache behavior toàn app |
-| `services/plateRecognitionService.ts` | `hooks/usePlateRecognition.ts`, plate-recognition UI |
-| `openapi.json` (plate-recognition) | Regen api-gen → service normalize layer |
-
-### Plate Recognition API
-
-| Method | Path | Mô tả |
-|--------|------|-------|
-| GET | `/api/plate-recognition` | Danh sách kết quả (filter, phân trang) |
-| GET | `/api/plate-recognition/{id}` | Chi tiết 1 kết quả |
-| PATCH | `/api/plate-recognition/{id}/review` | Xác nhận / từ chối |
-| POST | `/api/plate-recognition/upload` | Upload 1 ảnh |
-| POST | `/api/plate-recognition/upload-batch` | Upload batch (max 50) |
-| GET | `/api/plate-recognition/export` | Export OCR dataset (zip) |
-
-Review queue = `GET /api/plate-recognition?status=PENDING` (không có endpoint riêng).
-
-**Batch review** (`/dashboard/plate-recognition/review`):
-
-- Vào từ nút **Bắt đầu duyệt** trên trang danh sách; filter truyền qua query (`from`, `to`, `plateText`, `uploadedByTeamId`).
-- Hook `useBatchReview` — load PENDING paginated, duyệt tuần tự, `skip` chỉ local (không gọi API).
-- Phím tắt: `←` ảnh trước · `→` / `Space` bỏ qua · `Enter` lưu & tiếp tục (không kích hoạt khi focus input/button/select).
-- Khi hết batch → màn **Hoàn tất batch**.
 
 ---
 

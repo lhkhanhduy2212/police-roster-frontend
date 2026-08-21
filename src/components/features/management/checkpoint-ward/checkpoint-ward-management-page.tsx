@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { PostManagementPage } from "../posts/post-management-page";
 import { WardManagementPage } from "./ward-management-page";
+import { canManageMasterData } from "@/lib/permissions";
+import { useAuthStore } from "@/store/authStore";
 
 type TabType = "checkpoint" | "ward";
 
 export function CheckpointWardManagementPage() {
   const [activeTab, setActiveTab] = useState<TabType>("checkpoint");
+  const currentRole = useAuthStore((state) => state.user?.role);
+  const canManage = canManageMasterData(currentRole);
 
   return (
     <section className="space-y-6">
@@ -47,12 +51,11 @@ export function CheckpointWardManagementPage() {
       {/* Tab Content */}
       <div className="mt-6">
         {activeTab === "checkpoint" ? (
-          <PostManagementPage />
+          <PostManagementPage canManage={canManage} />
         ) : (
-          <WardManagementPage />
+          <WardManagementPage canManage={canManage} />
         )}
       </div>
     </section>
   );
 }
-

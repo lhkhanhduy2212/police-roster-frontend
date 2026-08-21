@@ -21,7 +21,11 @@ const DEFAULT_DIALOG_STATE: DialogState = {
   ward: null,
 };
 
-export function WardManagementPage() {
+type WardManagementPageProps = {
+  canManage?: boolean;
+};
+
+export function WardManagementPage({ canManage = true }: WardManagementPageProps) {
   const queryClient = useQueryClient();
   const [dialogState, setDialogState] = useState<DialogState>(
     DEFAULT_DIALOG_STATE,
@@ -66,15 +70,17 @@ export function WardManagementPage() {
             Danh sách Phường
           </h2>
         </div>
-        <Button
-          type="button"
-          className="uppercase tracking-wide"
-          onClick={handleCreate}
-        >
-          + THÊM PHƯỜNG MỚI
-        </Button>
+        {canManage && (
+          <Button
+            type="button"
+            className="uppercase tracking-wide"
+            onClick={handleCreate}
+          >
+            + THÊM PHƯỜNG MỚI
+          </Button>
+        )}
       </div>
-      <WardTable onSelectWard={handleEdit} />
+      <WardTable onSelectWard={handleEdit} canManage={canManage} />
       <WardFormDialog
         open={dialogState.open}
         mode={dialogState.mode}

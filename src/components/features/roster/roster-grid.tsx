@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { MasterPost, PatrolAssignment, ShiftConfig, LocalTime, RosterAssignment, ShiftEntry, SupportTool } from "@/types";
+import dynamic from "next/dynamic";
+import type { MasterPost, PatrolAssignment, ShiftConfig, RosterAssignment, SupportTool } from "@/types";
 import { rosterService } from "@/services/rosterService";
 import { useMasterPosts } from "@/hooks/useMasterPosts";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Button } from "@/components/ui/button";
 import { VI_POLICE_TEXT } from "@/constants/locales/vi-police";
 import { logger } from "@/utils/logger";
-import { EditShiftModal, type EditShiftModalData } from "./edit-shift-modal";
+import type { EditShiftModalData } from "./edit-shift-modal";
 import { parseTime, composeKey, DynamicShiftEntry } from "./roster-utils";
 import { RosterGridSection } from "./roster-grid-section";
+
+const EditShiftModal = dynamic(
+  () => import("./edit-shift-modal").then((module) => module.EditShiftModal),
+  { ssr: false },
+);
 
 const GRID_TEXT = VI_POLICE_TEXT.roster.grid;
  
@@ -548,5 +553,4 @@ export function RosterGrid({
     </>
   );
 }
-
 

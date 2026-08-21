@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
-    optimizePackageImports: ["@/lib/api"],
+    optimizePackageImports: ["antd", "@ant-design/icons", "lucide-react"],
   },
   // Transpile Ant Design packages for better tree-shaking and faster builds
   transpilePackages: [

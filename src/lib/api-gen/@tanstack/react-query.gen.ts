@@ -4,8 +4,8 @@ import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOption
 import type { AxiosError } from 'axios';
 
 import { client } from '../client.gen';
-import { assetsControllerGetAvailableAssets, assetsControllerGetToolById, assignmentsControllerBulkAssign, assignmentsControllerGetAssignments, assignmentsControllerGetAssignmentsByTarget, authControllerGetCurrentUser, authControllerLogin, authControllerLogout, configControllerGetPostTools, configControllerGetShifts, configControllerSavePostToolsConfig, dashboardControllerGetSummary, equipmentsAliasControllerAssignEquipment, equipmentsAliasControllerRevokeEquipment, healthControllerCheck, healthControllerCheckInternal, masterDataControllerCreateMasterPost, masterDataControllerCreateTeam, masterDataControllerCreateWard, masterDataControllerDeleteMasterPost, masterDataControllerDeleteTeam, masterDataControllerDeleteWard, masterDataControllerFindAllMasterPosts, masterDataControllerFindAllTeams, masterDataControllerFindAllWards, masterDataControllerFindMasterPostById, masterDataControllerFindOneTeam, masterDataControllerFindOneWard, masterDataControllerReorderMasterPosts, masterDataControllerReorderWards, masterDataControllerUpdateMasterPost, masterDataControllerUpdateTeam, masterDataControllerUpdateWard, officersControllerCreate, officersControllerDownloadImportTemplate, officersControllerFindActive, officersControllerFindAll, officersControllerFindBch, officersControllerFindOne, officersControllerImportOfficers, officersControllerReactivate, officersControllerRemove, officersControllerRemovePermanent, officersControllerUpdate, type Options, plateRecognitionControllerExportOcrDataset, plateRecognitionControllerFindAll, plateRecognitionControllerFindOne, plateRecognitionControllerReview, plateRecognitionControllerUploadBatch, plateRecognitionControllerUploadImage, rosterControllerBulkUpsert, rosterControllerCloneSchedule, rosterControllerGetRoster, rosterControllerResolveToolsForShift, rosterControllerSuggestOfficersByCheckpoint, settingsControllerFindAll, shiftTemplatesControllerCreate, shiftTemplatesControllerFindAll, shiftTemplatesControllerFindOne, shiftTemplatesControllerRemove, shiftTemplatesControllerUpdate, supportToolsControllerAssignEquipment, supportToolsControllerAssignEquipmentById, supportToolsControllerCreate, supportToolsControllerDownloadImportTemplate, supportToolsControllerFindAll, supportToolsControllerFindAvailable, supportToolsControllerFindOne, supportToolsControllerImportSupportTools, supportToolsControllerRemove, supportToolsControllerRevokeEquipment, supportToolsControllerRevokeEquipmentById, supportToolsControllerRevokeEquipmentByIdPost, supportToolsControllerUpdate, vehiclesControllerCreate, vehiclesControllerDownloadImportTemplate, vehiclesControllerFindAll, vehiclesControllerFindAvailable, vehiclesControllerFindOne, vehiclesControllerImportVehicles, vehiclesControllerRemove, vehiclesControllerUpdate, wardsControllerCreate, wardsControllerFindAll, wardsControllerFindOne, wardsControllerRemove, wardsControllerReorder, wardsControllerUpdate } from '../sdk.gen';
-import type { AssetsControllerGetAvailableAssetsData, AssetsControllerGetAvailableAssetsResponse, AssetsControllerGetToolByIdData, AssignmentsControllerBulkAssignData, AssignmentsControllerGetAssignmentsByTargetData, AssignmentsControllerGetAssignmentsData, AuthControllerGetCurrentUserData, AuthControllerGetCurrentUserResponse, AuthControllerLoginData, AuthControllerLoginResponse, AuthControllerLogoutData, ConfigControllerGetPostToolsData, ConfigControllerGetPostToolsResponse, ConfigControllerGetShiftsData, ConfigControllerSavePostToolsConfigData, ConfigControllerSavePostToolsConfigResponse, DashboardControllerGetSummaryData, EquipmentsAliasControllerAssignEquipmentData, EquipmentsAliasControllerRevokeEquipmentData, HealthControllerCheckData, HealthControllerCheckInternalData, MasterDataControllerCreateMasterPostData, MasterDataControllerCreateTeamData, MasterDataControllerCreateWardData, MasterDataControllerDeleteMasterPostData, MasterDataControllerDeleteTeamData, MasterDataControllerDeleteWardData, MasterDataControllerFindAllMasterPostsData, MasterDataControllerFindAllTeamsData, MasterDataControllerFindAllWardsData, MasterDataControllerFindMasterPostByIdData, MasterDataControllerFindMasterPostByIdResponse, MasterDataControllerFindOneTeamData, MasterDataControllerFindOneWardData, MasterDataControllerReorderMasterPostsData, MasterDataControllerReorderWardsData, MasterDataControllerUpdateMasterPostData, MasterDataControllerUpdateTeamData, MasterDataControllerUpdateWardData, OfficersControllerCreateData, OfficersControllerDownloadImportTemplateData, OfficersControllerDownloadImportTemplateResponse, OfficersControllerFindActiveData, OfficersControllerFindAllData, OfficersControllerFindBchData, OfficersControllerFindOneData, OfficersControllerImportOfficersData, OfficersControllerImportOfficersResponse, OfficersControllerReactivateData, OfficersControllerRemoveData, OfficersControllerRemovePermanentData, OfficersControllerRemovePermanentResponse, OfficersControllerRemoveResponse, OfficersControllerUpdateData, PlateRecognitionControllerExportOcrDatasetData, PlateRecognitionControllerExportOcrDatasetResponse, PlateRecognitionControllerFindAllData, PlateRecognitionControllerFindAllResponse, PlateRecognitionControllerFindOneData, PlateRecognitionControllerFindOneResponse, PlateRecognitionControllerReviewData, PlateRecognitionControllerReviewResponse, PlateRecognitionControllerUploadBatchData, PlateRecognitionControllerUploadBatchResponse, PlateRecognitionControllerUploadImageData, RosterControllerBulkUpsertData, RosterControllerCloneScheduleData, RosterControllerGetRosterData, RosterControllerGetRosterResponse, RosterControllerResolveToolsForShiftData, RosterControllerResolveToolsForShiftResponse, RosterControllerSuggestOfficersByCheckpointData, RosterControllerSuggestOfficersByCheckpointResponse, SettingsControllerFindAllData, ShiftTemplatesControllerCreateData, ShiftTemplatesControllerFindAllData, ShiftTemplatesControllerFindOneData, ShiftTemplatesControllerRemoveData, ShiftTemplatesControllerUpdateData, SupportToolsControllerAssignEquipmentByIdData, SupportToolsControllerAssignEquipmentData, SupportToolsControllerCreateData, SupportToolsControllerDownloadImportTemplateData, SupportToolsControllerDownloadImportTemplateResponse, SupportToolsControllerFindAllData, SupportToolsControllerFindAllResponse, SupportToolsControllerFindAvailableData, SupportToolsControllerFindAvailableResponse, SupportToolsControllerFindOneData, SupportToolsControllerFindOneResponse, SupportToolsControllerImportSupportToolsData, SupportToolsControllerImportSupportToolsResponse, SupportToolsControllerRemoveData, SupportToolsControllerRevokeEquipmentByIdData, SupportToolsControllerRevokeEquipmentByIdPostData, SupportToolsControllerRevokeEquipmentByIdPostResponse, SupportToolsControllerRevokeEquipmentByIdResponse, SupportToolsControllerRevokeEquipmentData, SupportToolsControllerRevokeEquipmentResponse, SupportToolsControllerUpdateData, VehiclesControllerCreateData, VehiclesControllerDownloadImportTemplateData, VehiclesControllerDownloadImportTemplateResponse, VehiclesControllerFindAllData, VehiclesControllerFindAvailableData, VehiclesControllerFindOneData, VehiclesControllerImportVehiclesData, VehiclesControllerImportVehiclesResponse, VehiclesControllerRemoveData, VehiclesControllerUpdateData, WardsControllerCreateData, WardsControllerFindAllData, WardsControllerFindOneData, WardsControllerRemoveData, WardsControllerReorderData, WardsControllerUpdateData } from '../types.gen';
+import { assetsControllerGetAvailableAssets, assetsControllerGetToolById, assignmentsControllerBulkAssign, assignmentsControllerGetAssignments, assignmentsControllerGetAssignmentsByTarget, authControllerGetCurrentUser, authControllerLogin, authControllerLogout, configControllerGetPostTools, configControllerGetShifts, configControllerSavePostToolsConfig, dashboardControllerGetSummary, equipmentsAliasControllerAssignEquipment, equipmentsAliasControllerRevokeEquipment, healthControllerCheck, healthControllerCheckInternal, masterDataControllerCreateMasterPost, masterDataControllerCreateTeam, masterDataControllerCreateWard, masterDataControllerDeleteMasterPost, masterDataControllerDeleteTeam, masterDataControllerDeleteWard, masterDataControllerFindAllMasterPosts, masterDataControllerFindAllTeams, masterDataControllerFindAllWards, masterDataControllerFindMasterPostById, masterDataControllerFindOneTeam, masterDataControllerFindOneWard, masterDataControllerReorderMasterPosts, masterDataControllerReorderWards, masterDataControllerUpdateMasterPost, masterDataControllerUpdateTeam, masterDataControllerUpdateWard, officersControllerCreate, officersControllerDownloadImportTemplate, officersControllerFindActive, officersControllerFindAll, officersControllerFindBch, officersControllerFindOne, officersControllerImportOfficers, officersControllerReactivate, officersControllerRemove, officersControllerRemovePermanent, officersControllerUpdate, type Options, plateRecognitionBatchControllerCancel, plateRecognitionBatchControllerCreate, plateRecognitionBatchControllerFindAll, plateRecognitionBatchControllerFindOne, plateRecognitionBatchControllerGetProgress, plateRecognitionBatchControllerRemove, plateRecognitionBatchControllerRetryFailed, plateRecognitionBatchControllerUploadFiles, plateRecognitionControllerExportOcrDataset, plateRecognitionControllerFindAll, plateRecognitionControllerFindOne, plateRecognitionControllerRemove, plateRecognitionControllerReview, plateRecognitionControllerUploadBatch, plateRecognitionControllerUploadImage, rosterControllerBulkUpsert, rosterControllerCloneSchedule, rosterControllerGetRoster, rosterControllerResolveToolsForShift, rosterControllerSuggestOfficersByCheckpoint, settingsControllerFindAll, shiftTemplatesControllerCreate, shiftTemplatesControllerFindAll, shiftTemplatesControllerFindOne, shiftTemplatesControllerRemove, shiftTemplatesControllerUpdate, supportToolsControllerAssignEquipment, supportToolsControllerAssignEquipmentById, supportToolsControllerCreate, supportToolsControllerDownloadImportTemplate, supportToolsControllerFindAll, supportToolsControllerFindAvailable, supportToolsControllerFindOne, supportToolsControllerImportSupportTools, supportToolsControllerRemove, supportToolsControllerRevokeEquipment, supportToolsControllerRevokeEquipmentById, supportToolsControllerRevokeEquipmentByIdPost, supportToolsControllerUpdate, usersControllerCreate, usersControllerFindAll, usersControllerFindAvailableOfficers, usersControllerFindOne, usersControllerRemove, usersControllerUpdate, vehiclesControllerCreate, vehiclesControllerDownloadImportTemplate, vehiclesControllerFindAll, vehiclesControllerFindAvailable, vehiclesControllerFindOne, vehiclesControllerImportVehicles, vehiclesControllerRemove, vehiclesControllerUpdate, wardsControllerCreate, wardsControllerFindAll, wardsControllerFindOne, wardsControllerRemove, wardsControllerReorder, wardsControllerUpdate } from '../sdk.gen';
+import type { AssetsControllerGetAvailableAssetsData, AssetsControllerGetAvailableAssetsResponse, AssetsControllerGetToolByIdData, AssignmentsControllerBulkAssignData, AssignmentsControllerGetAssignmentsByTargetData, AssignmentsControllerGetAssignmentsData, AuthControllerGetCurrentUserData, AuthControllerGetCurrentUserResponse, AuthControllerLoginData, AuthControllerLoginResponse, AuthControllerLogoutData, ConfigControllerGetPostToolsData, ConfigControllerGetPostToolsResponse, ConfigControllerGetShiftsData, ConfigControllerSavePostToolsConfigData, ConfigControllerSavePostToolsConfigResponse, DashboardControllerGetSummaryData, EquipmentsAliasControllerAssignEquipmentData, EquipmentsAliasControllerRevokeEquipmentData, HealthControllerCheckData, HealthControllerCheckInternalData, MasterDataControllerCreateMasterPostData, MasterDataControllerCreateTeamData, MasterDataControllerCreateWardData, MasterDataControllerDeleteMasterPostData, MasterDataControllerDeleteTeamData, MasterDataControllerDeleteWardData, MasterDataControllerFindAllMasterPostsData, MasterDataControllerFindAllTeamsData, MasterDataControllerFindAllWardsData, MasterDataControllerFindMasterPostByIdData, MasterDataControllerFindMasterPostByIdResponse, MasterDataControllerFindOneTeamData, MasterDataControllerFindOneWardData, MasterDataControllerReorderMasterPostsData, MasterDataControllerReorderWardsData, MasterDataControllerUpdateMasterPostData, MasterDataControllerUpdateTeamData, MasterDataControllerUpdateWardData, OfficersControllerCreateData, OfficersControllerDownloadImportTemplateData, OfficersControllerDownloadImportTemplateResponse, OfficersControllerFindActiveData, OfficersControllerFindAllData, OfficersControllerFindBchData, OfficersControllerFindOneData, OfficersControllerImportOfficersData, OfficersControllerImportOfficersResponse, OfficersControllerReactivateData, OfficersControllerRemoveData, OfficersControllerRemovePermanentData, OfficersControllerRemovePermanentResponse, OfficersControllerRemoveResponse, OfficersControllerUpdateData, PlateRecognitionBatchControllerCancelData, PlateRecognitionBatchControllerCancelResponse, PlateRecognitionBatchControllerCreateData, PlateRecognitionBatchControllerCreateResponse, PlateRecognitionBatchControllerFindAllData, PlateRecognitionBatchControllerFindAllResponse, PlateRecognitionBatchControllerFindOneData, PlateRecognitionBatchControllerFindOneResponse, PlateRecognitionBatchControllerGetProgressData, PlateRecognitionBatchControllerGetProgressResponse, PlateRecognitionBatchControllerRemoveData, PlateRecognitionBatchControllerRetryFailedData, PlateRecognitionBatchControllerRetryFailedResponse, PlateRecognitionBatchControllerUploadFilesData, PlateRecognitionBatchControllerUploadFilesResponse, PlateRecognitionControllerExportOcrDatasetData, PlateRecognitionControllerExportOcrDatasetResponse, PlateRecognitionControllerFindAllData, PlateRecognitionControllerFindAllResponse, PlateRecognitionControllerFindOneData, PlateRecognitionControllerFindOneResponse, PlateRecognitionControllerRemoveData, PlateRecognitionControllerReviewData, PlateRecognitionControllerReviewResponse, PlateRecognitionControllerUploadBatchData, PlateRecognitionControllerUploadBatchResponse, PlateRecognitionControllerUploadImageData, RosterControllerBulkUpsertData, RosterControllerCloneScheduleData, RosterControllerGetRosterData, RosterControllerGetRosterResponse, RosterControllerResolveToolsForShiftData, RosterControllerResolveToolsForShiftResponse, RosterControllerSuggestOfficersByCheckpointData, RosterControllerSuggestOfficersByCheckpointResponse, SettingsControllerFindAllData, ShiftTemplatesControllerCreateData, ShiftTemplatesControllerFindAllData, ShiftTemplatesControllerFindOneData, ShiftTemplatesControllerRemoveData, ShiftTemplatesControllerUpdateData, SupportToolsControllerAssignEquipmentByIdData, SupportToolsControllerAssignEquipmentData, SupportToolsControllerCreateData, SupportToolsControllerDownloadImportTemplateData, SupportToolsControllerDownloadImportTemplateResponse, SupportToolsControllerFindAllData, SupportToolsControllerFindAllResponse, SupportToolsControllerFindAvailableData, SupportToolsControllerFindAvailableResponse, SupportToolsControllerFindOneData, SupportToolsControllerFindOneResponse, SupportToolsControllerImportSupportToolsData, SupportToolsControllerImportSupportToolsResponse, SupportToolsControllerRemoveData, SupportToolsControllerRevokeEquipmentByIdData, SupportToolsControllerRevokeEquipmentByIdPostData, SupportToolsControllerRevokeEquipmentByIdPostResponse, SupportToolsControllerRevokeEquipmentByIdResponse, SupportToolsControllerRevokeEquipmentData, SupportToolsControllerRevokeEquipmentResponse, SupportToolsControllerUpdateData, UsersControllerCreateData, UsersControllerFindAllData, UsersControllerFindAvailableOfficersData, UsersControllerFindOneData, UsersControllerRemoveData, UsersControllerUpdateData, VehiclesControllerCreateData, VehiclesControllerDownloadImportTemplateData, VehiclesControllerDownloadImportTemplateResponse, VehiclesControllerFindAllData, VehiclesControllerFindAvailableData, VehiclesControllerFindOneData, VehiclesControllerImportVehiclesData, VehiclesControllerImportVehiclesResponse, VehiclesControllerRemoveData, VehiclesControllerUpdateData, WardsControllerCreateData, WardsControllerFindAllData, WardsControllerFindOneData, WardsControllerRemoveData, WardsControllerReorderData, WardsControllerUpdateData } from '../types.gen';
 
 /**
  * Login user
@@ -1549,14 +1549,14 @@ export const assignmentsControllerBulkAssignMutation = (options?: Partial<Option
     return mutationOptions;
 };
 
-export const plateRecognitionControllerFindAllQueryKey = (options?: Options<PlateRecognitionControllerFindAllData>) => createQueryKey('plateRecognitionControllerFindAll', options);
+export const plateRecognitionBatchControllerFindAllQueryKey = (options?: Options<PlateRecognitionBatchControllerFindAllData>) => createQueryKey('plateRecognitionBatchControllerFindAll', options);
 
 /**
- * List plate recognition results
+ * List plate recognition batches
  */
-export const plateRecognitionControllerFindAllOptions = (options?: Options<PlateRecognitionControllerFindAllData>) => queryOptions<PlateRecognitionControllerFindAllResponse, AxiosError<DefaultError>, PlateRecognitionControllerFindAllResponse, ReturnType<typeof plateRecognitionControllerFindAllQueryKey>>({
+export const plateRecognitionBatchControllerFindAllOptions = (options?: Options<PlateRecognitionBatchControllerFindAllData>) => queryOptions<PlateRecognitionBatchControllerFindAllResponse, AxiosError<DefaultError>, PlateRecognitionBatchControllerFindAllResponse, ReturnType<typeof plateRecognitionBatchControllerFindAllQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await plateRecognitionControllerFindAll({
+        const { data } = await plateRecognitionBatchControllerFindAll({
             ...options,
             ...queryKey[0],
             signal,
@@ -1564,7 +1564,7 @@ export const plateRecognitionControllerFindAllOptions = (options?: Options<Plate
         });
         return data;
     },
-    queryKey: plateRecognitionControllerFindAllQueryKey(options)
+    queryKey: plateRecognitionBatchControllerFindAllQueryKey(options)
 });
 
 const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'headers' | 'path' | 'query'>>(queryKey: QueryKey<Options>, page: K) => {
@@ -1595,6 +1595,172 @@ const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'hea
     }
     return params as unknown as typeof page;
 };
+
+export const plateRecognitionBatchControllerFindAllInfiniteQueryKey = (options?: Options<PlateRecognitionBatchControllerFindAllData>): QueryKey<Options<PlateRecognitionBatchControllerFindAllData>> => createQueryKey('plateRecognitionBatchControllerFindAll', options, true);
+
+/**
+ * List plate recognition batches
+ */
+export const plateRecognitionBatchControllerFindAllInfiniteOptions = (options?: Options<PlateRecognitionBatchControllerFindAllData>) => infiniteQueryOptions<PlateRecognitionBatchControllerFindAllResponse, AxiosError<DefaultError>, InfiniteData<PlateRecognitionBatchControllerFindAllResponse>, QueryKey<Options<PlateRecognitionBatchControllerFindAllData>>, number | Pick<QueryKey<Options<PlateRecognitionBatchControllerFindAllData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<PlateRecognitionBatchControllerFindAllData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                page: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await plateRecognitionBatchControllerFindAll({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: plateRecognitionBatchControllerFindAllInfiniteQueryKey(options)
+});
+
+/**
+ * Create a new plate recognition batch
+ */
+export const plateRecognitionBatchControllerCreateMutation = (options?: Partial<Options<PlateRecognitionBatchControllerCreateData>>): UseMutationOptions<PlateRecognitionBatchControllerCreateResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerCreateData>> => {
+    const mutationOptions: UseMutationOptions<PlateRecognitionBatchControllerCreateResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await plateRecognitionBatchControllerCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const plateRecognitionBatchControllerGetProgressQueryKey = (options: Options<PlateRecognitionBatchControllerGetProgressData>) => createQueryKey('plateRecognitionBatchControllerGetProgress', options);
+
+/**
+ * Get batch processing progress
+ */
+export const plateRecognitionBatchControllerGetProgressOptions = (options: Options<PlateRecognitionBatchControllerGetProgressData>) => queryOptions<PlateRecognitionBatchControllerGetProgressResponse, AxiosError<DefaultError>, PlateRecognitionBatchControllerGetProgressResponse, ReturnType<typeof plateRecognitionBatchControllerGetProgressQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await plateRecognitionBatchControllerGetProgress({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: plateRecognitionBatchControllerGetProgressQueryKey(options)
+});
+
+/**
+ * Cancel a queued or failed plate recognition batch
+ */
+export const plateRecognitionBatchControllerCancelMutation = (options?: Partial<Options<PlateRecognitionBatchControllerCancelData>>): UseMutationOptions<PlateRecognitionBatchControllerCancelResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerCancelData>> => {
+    const mutationOptions: UseMutationOptions<PlateRecognitionBatchControllerCancelResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerCancelData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await plateRecognitionBatchControllerCancel({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Retry failed unreviewed files in a plate recognition batch
+ */
+export const plateRecognitionBatchControllerRetryFailedMutation = (options?: Partial<Options<PlateRecognitionBatchControllerRetryFailedData>>): UseMutationOptions<PlateRecognitionBatchControllerRetryFailedResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerRetryFailedData>> => {
+    const mutationOptions: UseMutationOptions<PlateRecognitionBatchControllerRetryFailedResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerRetryFailedData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await plateRecognitionBatchControllerRetryFailed({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a plate recognition batch and its results
+ */
+export const plateRecognitionBatchControllerRemoveMutation = (options?: Partial<Options<PlateRecognitionBatchControllerRemoveData>>): UseMutationOptions<unknown, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerRemoveData>> => {
+    const mutationOptions: UseMutationOptions<unknown, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerRemoveData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await plateRecognitionBatchControllerRemove({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const plateRecognitionBatchControllerFindOneQueryKey = (options: Options<PlateRecognitionBatchControllerFindOneData>) => createQueryKey('plateRecognitionBatchControllerFindOne', options);
+
+/**
+ * Get plate recognition batch by ID
+ */
+export const plateRecognitionBatchControllerFindOneOptions = (options: Options<PlateRecognitionBatchControllerFindOneData>) => queryOptions<PlateRecognitionBatchControllerFindOneResponse, AxiosError<DefaultError>, PlateRecognitionBatchControllerFindOneResponse, ReturnType<typeof plateRecognitionBatchControllerFindOneQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await plateRecognitionBatchControllerFindOne({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: plateRecognitionBatchControllerFindOneQueryKey(options)
+});
+
+/**
+ * Upload folder images to a batch (async processing, max 100 per request)
+ */
+export const plateRecognitionBatchControllerUploadFilesMutation = (options?: Partial<Options<PlateRecognitionBatchControllerUploadFilesData>>): UseMutationOptions<PlateRecognitionBatchControllerUploadFilesResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerUploadFilesData>> => {
+    const mutationOptions: UseMutationOptions<PlateRecognitionBatchControllerUploadFilesResponse, AxiosError<DefaultError>, Options<PlateRecognitionBatchControllerUploadFilesData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await plateRecognitionBatchControllerUploadFiles({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const plateRecognitionControllerFindAllQueryKey = (options?: Options<PlateRecognitionControllerFindAllData>) => createQueryKey('plateRecognitionControllerFindAll', options);
+
+/**
+ * List plate recognition results
+ */
+export const plateRecognitionControllerFindAllOptions = (options?: Options<PlateRecognitionControllerFindAllData>) => queryOptions<PlateRecognitionControllerFindAllResponse, AxiosError<DefaultError>, PlateRecognitionControllerFindAllResponse, ReturnType<typeof plateRecognitionControllerFindAllQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await plateRecognitionControllerFindAll({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: plateRecognitionControllerFindAllQueryKey(options)
+});
 
 export const plateRecognitionControllerFindAllInfiniteQueryKey = (options?: Options<PlateRecognitionControllerFindAllData>): QueryKey<Options<PlateRecognitionControllerFindAllData>> => createQueryKey('plateRecognitionControllerFindAll', options, true);
 
@@ -1675,6 +1841,23 @@ export const plateRecognitionControllerReviewMutation = (options?: Partial<Optio
     return mutationOptions;
 };
 
+/**
+ * Delete a plate recognition result
+ */
+export const plateRecognitionControllerRemoveMutation = (options?: Partial<Options<PlateRecognitionControllerRemoveData>>): UseMutationOptions<unknown, AxiosError<DefaultError>, Options<PlateRecognitionControllerRemoveData>> => {
+    const mutationOptions: UseMutationOptions<unknown, AxiosError<DefaultError>, Options<PlateRecognitionControllerRemoveData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await plateRecognitionControllerRemove({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const plateRecognitionControllerFindOneQueryKey = (options: Options<PlateRecognitionControllerFindOneData>) => createQueryKey('plateRecognitionControllerFindOne', options);
 
 /**
@@ -1700,6 +1883,111 @@ export const plateRecognitionControllerUploadImageMutation = (options?: Partial<
     const mutationOptions: UseMutationOptions<unknown, AxiosError<DefaultError>, Options<PlateRecognitionControllerUploadImageData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await plateRecognitionControllerUploadImage({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const usersControllerFindAllQueryKey = (options?: Options<UsersControllerFindAllData>) => createQueryKey('usersControllerFindAll', options);
+
+/**
+ * List user accounts
+ */
+export const usersControllerFindAllOptions = (options?: Options<UsersControllerFindAllData>) => queryOptions<unknown, AxiosError<DefaultError>, unknown, ReturnType<typeof usersControllerFindAllQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await usersControllerFindAll({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: usersControllerFindAllQueryKey(options)
+});
+
+/**
+ * Create user account
+ */
+export const usersControllerCreateMutation = (options?: Partial<Options<UsersControllerCreateData>>): UseMutationOptions<unknown, AxiosError<DefaultError>, Options<UsersControllerCreateData>> => {
+    const mutationOptions: UseMutationOptions<unknown, AxiosError<DefaultError>, Options<UsersControllerCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await usersControllerCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const usersControllerFindAvailableOfficersQueryKey = (options?: Options<UsersControllerFindAvailableOfficersData>) => createQueryKey('usersControllerFindAvailableOfficers', options);
+
+/**
+ * List active officers that do not have an account
+ */
+export const usersControllerFindAvailableOfficersOptions = (options?: Options<UsersControllerFindAvailableOfficersData>) => queryOptions<unknown, AxiosError<DefaultError>, unknown, ReturnType<typeof usersControllerFindAvailableOfficersQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await usersControllerFindAvailableOfficers({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: usersControllerFindAvailableOfficersQueryKey(options)
+});
+
+/**
+ * Delete user account only
+ */
+export const usersControllerRemoveMutation = (options?: Partial<Options<UsersControllerRemoveData>>): UseMutationOptions<unknown, AxiosError<DefaultError>, Options<UsersControllerRemoveData>> => {
+    const mutationOptions: UseMutationOptions<unknown, AxiosError<DefaultError>, Options<UsersControllerRemoveData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await usersControllerRemove({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const usersControllerFindOneQueryKey = (options: Options<UsersControllerFindOneData>) => createQueryKey('usersControllerFindOne', options);
+
+/**
+ * Get user account by ID
+ */
+export const usersControllerFindOneOptions = (options: Options<UsersControllerFindOneData>) => queryOptions<unknown, AxiosError<DefaultError>, unknown, ReturnType<typeof usersControllerFindOneQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await usersControllerFindOne({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: usersControllerFindOneQueryKey(options)
+});
+
+/**
+ * Update user account
+ */
+export const usersControllerUpdateMutation = (options?: Partial<Options<UsersControllerUpdateData>>): UseMutationOptions<unknown, AxiosError<DefaultError>, Options<UsersControllerUpdateData>> => {
+    const mutationOptions: UseMutationOptions<unknown, AxiosError<DefaultError>, Options<UsersControllerUpdateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await usersControllerUpdate({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

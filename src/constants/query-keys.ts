@@ -7,6 +7,10 @@ export const QUERY_KEYS = {
   wards: ["wards"] as const,
   bch: ["bch"] as const,
   officers: ["officers"] as const,
+  users: {
+    all: ["users"] as const,
+    availableOfficers: ["users", "available-officers"] as const,
+  },
   vehicles: ["vehicles"] as const,
   supportTools: ["support-tools"] as const,
   dashboardSummary: ["dashboard-summary"] as const,
@@ -14,27 +18,4 @@ export const QUERY_KEYS = {
   roster: {
     daily: ["roster", "daily"] as const,
   },
-  plateRecognition: {
-    all: ["plate-recognition"] as const,
-    reviewQueue: (filter?: {
-      from?: string;
-      to?: string;
-      plateText?: string;
-      uploadedByOfficerId?: string;
-      uploadedByTeamId?: string;
-      page?: number;
-      limit?: number;
-    }) => ["plate-recognition", "review-queue", filter] as const,
-    batch: (filter?: {
-      from?: string;
-      to?: string;
-      plateText?: string;
-      uploadedByOfficerId?: string;
-      uploadedByTeamId?: string;
-      page?: number;
-      limit?: number;
-    }) => ["plate-recognition", "batch", filter] as const,
-  },
 };
-
-

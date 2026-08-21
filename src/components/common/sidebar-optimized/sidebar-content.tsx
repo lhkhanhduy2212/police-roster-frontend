@@ -4,8 +4,12 @@ import { memo, useMemo } from "react";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { SidebarItem } from "./sidebar-item";
-import { menuItems } from "@/constants/menu-items";
-import type { MenuProps } from "antd";
+import {
+  filterMenuItemsByRole,
+  menuItems,
+  type AppMenuItem,
+} from "@/constants/menu-items";
+import { useAuthStore } from "@/store/authStore";
 
 /**
  * Sidebar Content Component (Client Component - Leaf Pattern)
@@ -18,14 +22,18 @@ import type { MenuProps } from "antd";
  */
 function SidebarContentInner() {
   const pathname = usePathname();
+  const role = useAuthStore((state) => state.user?.role);
+  const visibleMenuItems = useMemo(
+    () => filterMenuItemsByRole(menuItems, role),
+    [role],
+  );
 
   // Memoized active key calculation - only runs when pathname changes
   const activeKey = useMemo(() => {
     // Fast path: exact match first
-    for (const group of menuItems) {
-      const g = group as any;
-      if (g && g.type === "group" && g.children) {
-        for (const item of g.children) {
+    for (const group of visibleMenuItems) {
+      if (group.type === "group" && group.children) {
+        for (const item of group.children) {
           if (item?.key && String(item.key) === pathname) {
             return String(item.key);
           }
@@ -34,10 +42,9 @@ function SidebarContentInner() {
     }
 
     // Fallback: prefix match (for nested routes)
-    for (const group of menuItems) {
-      const g = group as any;
-      if (g && g.type === "group" && g.children) {
-        for (const item of g.children) {
+    for (const group of visibleMenuItems) {
+      if (group.type === "group" && group.children) {
+        for (const item of group.children) {
           if (item?.key) {
             const keyString = String(item.key);
             // Special case: exact match for /dashboard
@@ -60,26 +67,21 @@ function SidebarContentInner() {
     }
 
     return null;
-  }, [pathname]);
+  }, [pathname, visibleMenuItems]);
 
   // Memoized menu items - only recalculates if menuItems constant changes
   const renderedItems = useMemo(() => {
-    const renderMenuItems = (items: MenuProps["items"]): ReactNode[] => {
-      if (!items) return [];
-
+    const renderMenuItems = (items: AppMenuItem[]): ReactNode[] => {
       return items.map((item) => {
-        if (!item) return null;
-
-        const menuItem = item as any;
         // Handle group items
-        if (menuItem.type === "group" && menuItem.children) {
+        if (item.type === "group" && item.children) {
           return (
-            <div key={menuItem.label as string} className="mb-6">
+            <div key={String(item.label)} className="mb-6">
               <div className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.05em] text-slate-500">
-                {menuItem.label}
+                {item.label}
               </div>
               <div className="space-y-1">
-                {renderMenuItems(menuItem.children)}
+                {renderMenuItems(item.children)}
               </div>
             </div>
           );
@@ -94,7 +96,7 @@ function SidebarContentInner() {
             <SidebarItem
               key={href}
               href={href}
-              label={(item as any).label as string}
+              label={String(item.label)}
               isActive={isActive}
             />
           );
@@ -104,8 +106,8 @@ function SidebarContentInner() {
       }).filter(Boolean) as ReactNode[];
     };
 
-    return renderMenuItems(menuItems);
-  }, [activeKey]);
+    return renderMenuItems(visibleMenuItems);
+  }, [activeKey, visibleMenuItems]);
 
   return (
     <nav className="flex flex-col" aria-label="Main navigation">

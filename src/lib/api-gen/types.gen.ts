@@ -971,6 +971,85 @@ export type PlateRecognitionTeamSummaryDto = {
     name: string;
 };
 
+export type PlateRecognitionBatchResponseDto = {
+    id: string;
+    name?: string | null;
+    status: string;
+    totalFiles: number;
+    processedFiles: number;
+    successCount: number;
+    failedCount: number;
+    errorMessage?: string | null;
+    startedAt?: string | null;
+    completedAt?: string | null;
+    uploadedByOfficerId?: string | null;
+    uploadedByTeamId?: string | null;
+    createdAt: string;
+    updatedAt: string;
+    uploadedBy?: PlateRecognitionOfficerSummaryDto | null;
+    uploadedByTeam?: PlateRecognitionTeamSummaryDto | null;
+};
+
+export type PlateRecognitionBatchListResponseDto = {
+    items: Array<PlateRecognitionBatchResponseDto>;
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+};
+
+export type CreatePlateRecognitionBatchDto = {
+    /**
+     * Optional label for the batch
+     */
+    name?: string;
+};
+
+export type CreateBatchResponseDto = {
+    batchId: string;
+    status: string;
+};
+
+export type PlateRecognitionBatchProgressDto = {
+    batchId: string;
+    status: string;
+    total: number;
+    processed: number;
+    success: number;
+    failed: number;
+    /**
+     * Processing progress 0–100
+     */
+    percent: number;
+    errorMessage?: string | null;
+};
+
+export type PlateRecognitionBatchActionResponseDto = {
+    batchId: string;
+    status: string;
+    message: string;
+};
+
+export type PlateRecognitionBatchRetryResponseDto = {
+    batchId: string;
+    retriedCount: number;
+    status: string;
+    message: string;
+};
+
+export type BatchUploadFilesResponseDto = {
+    batchId: string;
+    /**
+     * Total files in batch after this upload
+     */
+    totalFiles: number;
+    /**
+     * Files accepted in this request
+     */
+    acceptedFiles: number;
+    message: string;
+};
+
 export type PlateRecognitionResponseDto = {
     id: string;
     imageName: string;
@@ -997,6 +1076,7 @@ export type PlateRecognitionResponseDto = {
     reviewedAt?: string | null;
     uploadedByOfficerId?: string | null;
     uploadedByTeamId?: string | null;
+    batchId?: string | null;
     matchedVehicleId?: string | null;
     processedAt: string;
     createdAt: string;
@@ -1045,6 +1125,26 @@ export type ReviewPlateRecognitionDto = {
      */
     plateTextReviewed?: string;
     reviewNote?: string;
+};
+
+export type CreateUserDto = {
+    username: string;
+    password: string;
+    role: 'ADMIN' | 'COMMANDER' | 'USER';
+    /**
+     * Existing officer UUID. Create officers through /api/officers first.
+     */
+    officerId: string;
+};
+
+export type UpdateUserDto = {
+    username?: string;
+    password?: string;
+    role?: 'ADMIN' | 'COMMANDER' | 'USER';
+    /**
+     * Existing officer UUID. Create officers through /api/officers first.
+     */
+    officerId?: string;
 };
 
 export type FlatAssignmentDto = {
@@ -3170,6 +3270,169 @@ export type AssignmentsControllerBulkAssignResponses = {
     201: unknown;
 };
 
+export type PlateRecognitionBatchControllerFindAllData = {
+    body?: never;
+    path?: never;
+    query?: {
+        status?: 'QUEUED' | 'PROCESSING' | 'COMPLETED' | 'FAILED' | 'CANCELLED';
+        page?: number;
+        limit?: number;
+    };
+    url: '/api/plate-recognition/batches';
+};
+
+export type PlateRecognitionBatchControllerFindAllResponses = {
+    200: PlateRecognitionBatchListResponseDto;
+};
+
+export type PlateRecognitionBatchControllerFindAllResponse = PlateRecognitionBatchControllerFindAllResponses[keyof PlateRecognitionBatchControllerFindAllResponses];
+
+export type PlateRecognitionBatchControllerCreateData = {
+    body: CreatePlateRecognitionBatchDto;
+    path?: never;
+    query?: never;
+    url: '/api/plate-recognition/batches';
+};
+
+export type PlateRecognitionBatchControllerCreateResponses = {
+    201: CreateBatchResponseDto;
+};
+
+export type PlateRecognitionBatchControllerCreateResponse = PlateRecognitionBatchControllerCreateResponses[keyof PlateRecognitionBatchControllerCreateResponses];
+
+export type PlateRecognitionBatchControllerGetProgressData = {
+    body?: never;
+    path: {
+        batchId: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/batches/{batchId}/progress';
+};
+
+export type PlateRecognitionBatchControllerGetProgressResponses = {
+    200: PlateRecognitionBatchProgressDto;
+};
+
+export type PlateRecognitionBatchControllerGetProgressResponse = PlateRecognitionBatchControllerGetProgressResponses[keyof PlateRecognitionBatchControllerGetProgressResponses];
+
+export type PlateRecognitionBatchControllerCancelData = {
+    body?: never;
+    path: {
+        batchId: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/batches/{batchId}/cancel';
+};
+
+export type PlateRecognitionBatchControllerCancelErrors = {
+    /**
+     * Invalid batch status
+     */
+    400: unknown;
+    /**
+     * Batch not found
+     */
+    404: unknown;
+};
+
+export type PlateRecognitionBatchControllerCancelResponses = {
+    200: PlateRecognitionBatchActionResponseDto;
+};
+
+export type PlateRecognitionBatchControllerCancelResponse = PlateRecognitionBatchControllerCancelResponses[keyof PlateRecognitionBatchControllerCancelResponses];
+
+export type PlateRecognitionBatchControllerRetryFailedData = {
+    body?: never;
+    path: {
+        batchId: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/batches/{batchId}/retry-failed';
+};
+
+export type PlateRecognitionBatchControllerRetryFailedErrors = {
+    /**
+     * Invalid batch status
+     */
+    400: unknown;
+    /**
+     * Batch not found
+     */
+    404: unknown;
+};
+
+export type PlateRecognitionBatchControllerRetryFailedResponses = {
+    202: PlateRecognitionBatchRetryResponseDto;
+};
+
+export type PlateRecognitionBatchControllerRetryFailedResponse = PlateRecognitionBatchControllerRetryFailedResponses[keyof PlateRecognitionBatchControllerRetryFailedResponses];
+
+export type PlateRecognitionBatchControllerRemoveData = {
+    body?: never;
+    path: {
+        batchId: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/batches/{batchId}';
+};
+
+export type PlateRecognitionBatchControllerRemoveErrors = {
+    /**
+     * Cannot delete while processing
+     */
+    400: unknown;
+    /**
+     * Batch not found
+     */
+    404: unknown;
+};
+
+export type PlateRecognitionBatchControllerRemoveResponses = {
+    /**
+     * Batch deleted
+     */
+    200: unknown;
+};
+
+export type PlateRecognitionBatchControllerFindOneData = {
+    body?: never;
+    path: {
+        batchId: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/batches/{batchId}';
+};
+
+export type PlateRecognitionBatchControllerFindOneErrors = {
+    /**
+     * Batch not found
+     */
+    404: unknown;
+};
+
+export type PlateRecognitionBatchControllerFindOneResponses = {
+    200: PlateRecognitionBatchResponseDto;
+};
+
+export type PlateRecognitionBatchControllerFindOneResponse = PlateRecognitionBatchControllerFindOneResponses[keyof PlateRecognitionBatchControllerFindOneResponses];
+
+export type PlateRecognitionBatchControllerUploadFilesData = {
+    body: {
+        files: Array<Blob | File>;
+    };
+    path: {
+        batchId: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/batches/{batchId}/files';
+};
+
+export type PlateRecognitionBatchControllerUploadFilesResponses = {
+    202: BatchUploadFilesResponseDto;
+};
+
+export type PlateRecognitionBatchControllerUploadFilesResponse = PlateRecognitionBatchControllerUploadFilesResponses[keyof PlateRecognitionBatchControllerUploadFilesResponses];
+
 export type PlateRecognitionControllerFindAllData = {
     body?: never;
     path?: never;
@@ -3274,6 +3537,33 @@ export type PlateRecognitionControllerReviewResponses = {
 
 export type PlateRecognitionControllerReviewResponse = PlateRecognitionControllerReviewResponses[keyof PlateRecognitionControllerReviewResponses];
 
+export type PlateRecognitionControllerRemoveData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/plate-recognition/{id}';
+};
+
+export type PlateRecognitionControllerRemoveErrors = {
+    /**
+     * Forbidden
+     */
+    403: unknown;
+    /**
+     * Result not found
+     */
+    404: unknown;
+};
+
+export type PlateRecognitionControllerRemoveResponses = {
+    /**
+     * Result deleted
+     */
+    200: unknown;
+};
+
 export type PlateRecognitionControllerFindOneData = {
     body?: never;
     path: {
@@ -3307,4 +3597,76 @@ export type PlateRecognitionControllerUploadImageData = {
 
 export type PlateRecognitionControllerUploadImageResponses = {
     201: unknown;
+};
+
+export type UsersControllerFindAllData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/users';
+};
+
+export type UsersControllerFindAllResponses = {
+    200: unknown;
+};
+
+export type UsersControllerCreateData = {
+    body: CreateUserDto;
+    path?: never;
+    query?: never;
+    url: '/api/users';
+};
+
+export type UsersControllerCreateResponses = {
+    201: unknown;
+};
+
+export type UsersControllerFindAvailableOfficersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/users/available-officers';
+};
+
+export type UsersControllerFindAvailableOfficersResponses = {
+    200: unknown;
+};
+
+export type UsersControllerRemoveData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/users/{id}';
+};
+
+export type UsersControllerRemoveResponses = {
+    200: unknown;
+};
+
+export type UsersControllerFindOneData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/users/{id}';
+};
+
+export type UsersControllerFindOneResponses = {
+    200: unknown;
+};
+
+export type UsersControllerUpdateData = {
+    body: UpdateUserDto;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/users/{id}';
+};
+
+export type UsersControllerUpdateResponses = {
+    200: unknown;
 };

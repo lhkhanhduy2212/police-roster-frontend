@@ -1,5 +1,3 @@
-"use client";
-
 import type { DashboardSummary } from "@/services/dashboardService";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";

@@ -1,17 +1,15 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import dynamic from "next/dynamic";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, FileSpreadsheet, Car, CheckCircle, Wrench, XCircle, Edit, Trash2, History } from "lucide-react";
 import { useVehicles } from "@/hooks/useVehicles";
 import { useTeams } from "@/hooks/useTeams";
-import { VehicleFormDialog } from "./vehicle-form-dialog";
-import { VehicleImportDialog } from "./vehicle-import-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
 import { Tag, Badge as AntBadge } from "antd";
 import {
   Select,
@@ -27,9 +25,19 @@ import { vehicleService } from "@/services/vehicleService";
 import { QUERY_KEYS } from "@/constants/query-keys";
 import { showToast, showApiError } from "@/utils/toast";
 import { MESSAGES } from "@/constants/messages";
-import { App } from "antd";
-import { logger } from "@/utils/logger";
 import { cn } from "@/utils/cn";
+import { canManageMasterData } from "@/lib/permissions";
+import { useAuthStore } from "@/store/authStore";
+
+const VehicleFormDialog = dynamic(
+  () => import("./vehicle-form-dialog").then((module) => module.VehicleFormDialog),
+  { ssr: false },
+);
+
+const VehicleImportDialog = dynamic(
+  () => import("./vehicle-import-dialog").then((module) => module.VehicleImportDialog),
+  { ssr: false },
+);
 
 const VEHICLE_TYPE_OPTIONS: { value: VehicleType | "ALL"; label: string }[] = [
   { value: "ALL", label: "Tất cả" },
@@ -136,12 +144,14 @@ function VehicleStats({ vehicles, loading }: VehicleStatsProps) {
 }
 
 export function VehiclesPage() {
-  const { message } = App.useApp();
   const queryClient = useQueryClient();
+  const currentRole = useAuthStore((state) => state.user?.role);
+  const canManage = canManageMasterData(currentRole);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<VehicleType | "ALL">("ALL");
   const [statusFilter, setStatusFilter] = useState<VehicleStatus | "ALL" | "LIQUIDATED">("ALL");
   const [teamFilter, setTeamFilter] = useState<string | "ALL">("ALL");
+  const [teamFilterOpened, setTeamFilterOpened] = useState(false);
 
   // Dialog state
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -149,7 +159,8 @@ export function VehiclesPage() {
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
 
-  const { teams, loading: teamsLoading } = useTeams();
+  const shouldLoadTeams = teamFilterOpened || teamFilter !== "ALL" || isDialogOpen;
+  const { teams, loading: teamsLoading } = useTeams({ enabled: shouldLoadTeams });
   const { vehicles, loading, error } = useVehicles();
 
   // Delete mutation
@@ -158,7 +169,6 @@ export function VehiclesPage() {
     onSuccess: () => {
       showToast.success(MESSAGES.SUCCESS.DELETE);
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.vehicles] });
-      queryClient.refetchQueries({ queryKey: [QUERY_KEYS.vehicles] });
     },
     onError: (error) => {
       showApiError(error);
@@ -233,7 +243,6 @@ export function VehiclesPage() {
 
   const handleDialogSuccess = () => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.vehicles] });
-    queryClient.refetchQueries({ queryKey: [QUERY_KEYS.vehicles] });
     handleDialogClose();
   };
 
@@ -324,30 +333,34 @@ export function VehiclesPage() {
           >
             <History className="h-4 w-4" />
           </button>
-          <button
-            type="button"
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
-            onClick={() => handleEdit(record)}
-            title="Chỉnh sửa"
-          >
-            <Edit className="h-4 w-4" />
-          </button>
-          <Popconfirm
-            title="Xác nhận xóa"
-            description={`Bạn có chắc chắn muốn xóa phương tiện "${record.plateNumber}"?`}
-            onConfirm={() => handleDelete(record)}
-            okText="Xóa"
-            cancelText="Hủy"
-            okButtonProps={{ danger: true }}
-          >
-            <button
-              type="button"
-              className="flex h-8 w-8 items-center justify-center rounded-md bg-red-50 text-red-600 hover:bg-red-100 transition-colors"
-              title="Xóa"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </Popconfirm>
+          {canManage && (
+            <>
+              <button
+                type="button"
+                className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors"
+                onClick={() => handleEdit(record)}
+                title="Chỉnh sửa"
+              >
+                <Edit className="h-4 w-4" />
+              </button>
+              <Popconfirm
+                title="Xác nhận xóa"
+                description={`Bạn có chắc chắn muốn xóa phương tiện "${record.plateNumber}"?`}
+                onConfirm={() => handleDelete(record)}
+                okText="Xóa"
+                cancelText="Hủy"
+                okButtonProps={{ danger: true }}
+              >
+                <button
+                  type="button"
+                  className="flex h-8 w-8 items-center justify-center rounded-md bg-red-50 text-red-600 hover:bg-red-100 transition-colors"
+                  title="Xóa"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </Popconfirm>
+            </>
+          )}
         </div>
       ),
     },
@@ -420,7 +433,10 @@ export function VehiclesPage() {
             <Select
               value={teamFilter}
               onValueChange={setTeamFilter}
-              disabled={teamsLoading}
+              onOpenChange={(open) => {
+                if (open) setTeamFilterOpened(true);
+              }}
+              disabled={teamFilterOpened && teamsLoading}
             >
               <SelectTrigger className="h-9">
                 <SelectValue />
@@ -478,22 +494,26 @@ export function VehiclesPage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setIsImportDialogOpen(true)}
-              className="border-emerald-600 text-emerald-600 hover:bg-emerald-50"
-            >
-              <FileSpreadsheet className="mr-2 h-4 w-4" />
-              Nhập Excel
-            </Button>
-            <Button
-              onClick={handleCreate}
-              className="bg-[#0f2740] hover:bg-[#0f2740]/90 text-white"
-            >
-              <Plus className="mr-2 h-4 w-4" />
-              Thêm mới
-            </Button>
+            {canManage && (
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsImportDialogOpen(true)}
+                  className="border-emerald-600 text-emerald-600 hover:bg-emerald-50"
+                >
+                  <FileSpreadsheet className="mr-2 h-4 w-4" />
+                  Nhập Excel
+                </Button>
+                <Button
+                  onClick={handleCreate}
+                  className="bg-[#0f2740] hover:bg-[#0f2740]/90 text-white"
+                >
+                  <Plus className="mr-2 h-4 w-4" />
+                  Thêm mới
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
@@ -546,7 +566,6 @@ export function VehiclesPage() {
         onClose={() => setIsImportDialogOpen(false)}
         onSuccess={() => {
           queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.vehicles] });
-          queryClient.refetchQueries({ queryKey: [QUERY_KEYS.vehicles] });
         }}
       />
     </div>

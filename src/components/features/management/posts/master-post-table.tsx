@@ -21,6 +21,7 @@ type ReorderPayload = {
 type MasterPostTableProps = {
   type?: PostType | PostType[];
   onSelectPost?: (post: MasterPost) => void;
+  canManage?: boolean;
 };
 
 // Parse shiftConfig and format for display
@@ -210,7 +211,7 @@ const formatShiftTimes = (shiftConfig?: string | ShiftEntry[] | null): string =>
 };
 
 export function MasterPostTable(props: MasterPostTableProps) {
-  const { type, onSelectPost } = props;
+  const { type, onSelectPost, canManage = true } = props;
   const { posts: allPosts, loading, error } = useMasterPosts(type ? { type } : undefined);
   const queryClient = useQueryClient();
   const TEXT = VI_POLICE_TEXT.roster.postTable;
@@ -416,27 +417,29 @@ export function MasterPostTable(props: MasterPostTableProps) {
                             Đang lưu...
                           </span>
                         )}
-                        <div className="flex items-center gap-1 rounded-full bg-slate-100 px-1 py-1">
-                          <button
-                            type="button"
-                            onClick={() => handleMove(index, "up")}
-                            disabled={disableUp}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
-                            title={ACTIONS.moveUp}
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleMove(index, "down")}
-                            disabled={disableDown}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
-                            title={ACTIONS.moveDown}
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                        {onSelectPost ? (
+                        {canManage && (
+                          <div className="flex items-center gap-1 rounded-full bg-slate-100 px-1 py-1">
+                            <button
+                              type="button"
+                              onClick={() => handleMove(index, "up")}
+                              disabled={disableUp}
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
+                              title={ACTIONS.moveUp}
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMove(index, "down")}
+                              disabled={disableDown}
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
+                              title={ACTIONS.moveDown}
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        )}
+                        {canManage && onSelectPost ? (
                           <button
                             type="button"
                             className="inline-flex h-8 items-center gap-1 rounded-full bg-blue-50 px-3 text-xs font-semibold text-blue-600 hover:bg-blue-100"
@@ -459,4 +462,3 @@ export function MasterPostTable(props: MasterPostTableProps) {
     </Card>
   );
 }
-

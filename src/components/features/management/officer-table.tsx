@@ -30,11 +30,12 @@ type GroupedOfficers = Record<
 
 type OfficerTableProps = {
   searchQuery?: string;
+  canManage?: boolean;
 };
 
 type ViewMode = "active" | "archived";
 
-export function OfficerTable({ searchQuery = "" }: OfficerTableProps) {
+export function OfficerTable({ searchQuery = "", canManage = true }: OfficerTableProps) {
   const [viewMode, setViewMode] = useState<ViewMode>("active");
   const { officers, loading, error, refresh } = useOfficers({
     status: viewMode === "active" ? "ACTIVE" : "INACTIVE",
@@ -294,16 +295,18 @@ export function OfficerTable({ searchQuery = "" }: OfficerTableProps) {
             </div>
           </div>
           <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setImportDialogOpen(true)}
-              className="border-emerald-600 text-emerald-600 hover:bg-emerald-50"
-            >
-              <FileSpreadsheet className="mr-2 h-4 w-4" />
-              Nhập Excel
-            </Button>
-            {viewMode === "active" && (
+            {canManage && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setImportDialogOpen(true)}
+                className="border-emerald-600 text-emerald-600 hover:bg-emerald-50"
+              >
+                <FileSpreadsheet className="mr-2 h-4 w-4" />
+                Nhập Excel
+              </Button>
+            )}
+            {canManage && viewMode === "active" && (
               <Button
                 onClick={handleCreate}
                 className="bg-[#0f2740] hover:bg-[#0f2740]/90 text-white"
@@ -361,9 +364,9 @@ export function OfficerTable({ searchQuery = "" }: OfficerTableProps) {
             <TeamCollapseList
               teams={teams}
               onEditOfficer={handleEdit}
-              onLockOfficer={viewMode === "active" ? handleDelete : undefined}
-              onDeleteOfficer={viewMode === "archived" ? handleDelete : undefined}
-              onUnlockOfficer={viewMode === "archived" ? handleUnlock : undefined}
+              onLockOfficer={canManage && viewMode === "active" ? handleDelete : undefined}
+              onDeleteOfficer={canManage && viewMode === "archived" ? handleDelete : undefined}
+              onUnlockOfficer={canManage && viewMode === "archived" ? handleUnlock : undefined}
               isLocking={softDeleteMutation.isPending}
               isDeleting={hardDeleteMutation.isPending}
               isUnlocking={reactivateMutation.isPending}

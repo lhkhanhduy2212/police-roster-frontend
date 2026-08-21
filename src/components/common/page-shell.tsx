@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { MinimalistSidebar } from "./minimalist-sidebar";
+import { LazyMinimalistSidebar } from "./lazy-minimalist-sidebar";
 import { AppHeader } from "./app-header";
 import { AppFooter } from "./footer";
 
@@ -29,7 +29,7 @@ export function PageShell({ children }: PageShellProps) {
               </h2>
             </div>
             <div className="flex-1 overflow-y-auto px-4 py-4">
-              <MinimalistSidebar />
+              <LazyMinimalistSidebar />
             </div>
           </div>
         </aside>
@@ -47,5 +47,4 @@ export function PageShell({ children }: PageShellProps) {
     </div>
   );
 }
-
 

@@ -6,6 +6,10 @@ import {
   vehiclesControllerUpdate,
 } from "@/lib/api-gen/sdk.gen";
 import { unwrapApiData } from "@/lib/api-gen/helpers";
+import type {
+  CreateVehicleDto,
+  UpdateVehicleDto,
+} from "@/lib/api-gen/types.gen";
 import type { Vehicle, VehicleStatus, VehicleType } from "@/types";
 
 interface VehicleDto {
@@ -64,8 +68,16 @@ const createVehicle = async (payload: {
   teamId?: string | null;
   description?: string | null;
 }): Promise<Vehicle> => {
+  const body: CreateVehicleDto = {
+    plateNumber: payload.plateNumber,
+    type: payload.type,
+    ...(payload.status ? { status: payload.status } : {}),
+    ...(payload.teamId ? { teamId: payload.teamId } : {}),
+    ...(payload.description ? { description: payload.description } : {}),
+  };
+
   const { data } = await vehiclesControllerCreate({
-    body: payload,
+    body,
     throwOnError: true,
   });
   return normalizeVehicle(unwrapApiData(data) as VehicleDto);
@@ -81,9 +93,17 @@ const updateVehicle = async (
     description?: string | null;
   },
 ): Promise<Vehicle> => {
+  const body: UpdateVehicleDto = {
+    ...(payload.plateNumber !== undefined ? { plateNumber: payload.plateNumber } : {}),
+    ...(payload.type !== undefined ? { type: payload.type } : {}),
+    ...(payload.status !== undefined ? { status: payload.status } : {}),
+    ...(payload.teamId ? { teamId: payload.teamId } : {}),
+    ...(payload.description ? { description: payload.description } : {}),
+  };
+
   const { data } = await vehiclesControllerUpdate({
     path: { id },
-    body: payload,
+    body,
     throwOnError: true,
   });
   return normalizeVehicle(unwrapApiData(data) as VehicleDto);

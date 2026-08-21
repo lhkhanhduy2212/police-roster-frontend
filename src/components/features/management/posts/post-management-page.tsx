@@ -22,7 +22,11 @@ const DEFAULT_DIALOG_STATE: DialogState = {
   post: null,
 };
 
-export function PostManagementPage() {
+type PostManagementPageProps = {
+  canManage?: boolean;
+};
+
+export function PostManagementPage({ canManage = true }: PostManagementPageProps) {
   const queryClient = useQueryClient();
   const [currentTab, setCurrentTab] = useState<PostType>(PostType.TRAFFIC);
   const [dialogState, setDialogState] = useState<DialogState>(
@@ -64,13 +68,15 @@ export function PostManagementPage() {
         <h1 className="text-2xl font-semibold uppercase text-slate-900">
           QUẢN LÝ MỤC TIÊU
         </h1>
-        <Button
-          type="button"
-          className="uppercase tracking-wide"
-          onClick={handleCreate}
-        >
-          + THÊM MỤC TIÊU MỚI
-        </Button>
+        {canManage && (
+          <Button
+            type="button"
+            className="uppercase tracking-wide"
+            onClick={handleCreate}
+          >
+            + THÊM MỤC TIÊU MỚI
+          </Button>
+        )}
       </div>
 
       <Tabs value={currentTab} onValueChange={(value) => setCurrentTab(value as PostType)}>
@@ -82,19 +88,35 @@ export function PostManagementPage() {
         </TabsList>
 
         <TabsContent value={PostType.TRAFFIC} className="mt-6">
-          <MasterPostTable type={PostType.TRAFFIC} onSelectPost={handleEdit} />
+          <MasterPostTable
+            type={PostType.TRAFFIC}
+            onSelectPost={handleEdit}
+            canManage={canManage}
+          />
         </TabsContent>
 
         <TabsContent value={PostType.WAREHOUSE} className="mt-6">
-          <MasterPostTable type={PostType.WAREHOUSE} onSelectPost={handleEdit} />
+          <MasterPostTable
+            type={PostType.WAREHOUSE}
+            onSelectPost={handleEdit}
+            canManage={canManage}
+          />
         </TabsContent>
 
         <TabsContent value={PostType.UNIT_DUTY} className="mt-6">
-          <MasterPostTable type={PostType.UNIT_DUTY} onSelectPost={handleEdit} />
+          <MasterPostTable
+            type={PostType.UNIT_DUTY}
+            onSelectPost={handleEdit}
+            canManage={canManage}
+          />
         </TabsContent>
 
         <TabsContent value={PostType.PATROL_ROUTE} className="mt-6">
-          <MasterPostTable type={PostType.PATROL_ROUTE} onSelectPost={handleEdit} />
+          <MasterPostTable
+            type={PostType.PATROL_ROUTE}
+            onSelectPost={handleEdit}
+            canManage={canManage}
+          />
         </TabsContent>
       </Tabs>
 
@@ -109,5 +131,4 @@ export function PostManagementPage() {
     </section>
   );
 }
-
 

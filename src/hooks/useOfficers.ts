@@ -6,6 +6,7 @@ import { logger } from "@/utils/logger";
 
 type UseOfficersOptions = {
   status?: "ACTIVE" | "INACTIVE";
+  enabled?: boolean;
 };
 
 export const useOfficers = (options?: UseOfficersOptions) => {
@@ -14,6 +15,7 @@ export const useOfficers = (options?: UseOfficersOptions) => {
       query: options?.status ? { status: options.status } : undefined,
     }),
     queryFn: () => officerService.getOfficers({ status: options?.status }),
+    enabled: options?.enabled ?? true,
   });
 
   const error =

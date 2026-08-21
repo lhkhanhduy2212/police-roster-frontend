@@ -17,7 +17,6 @@ The entry point of the application provides a high-level summary of the police f
     -   Personnel (Management of officer records).
     -   Vehicles (Fleet management).
     -   Tools (Equipment tracking).
-    -   Plate Recognition (License plate OCR review queue).
     -   Settings.
 
 ## 3. Roster Management
@@ -28,23 +27,7 @@ Intended to be the core engine for daily deployments.
     -   Filter by team/ward.
     -   Visualize coverage gaps.
 
-## 4. Plate Recognition (Nhận diện biển số)
-
-*Status: Implemented*
-
-Module xử lý ảnh biển số do CBCS upload, hiển thị kết quả OCR và review queue.
-
--   **Route**: `/dashboard/plate-recognition`
--   **Tabs**:
-    -   Tổng quan — danh sách tất cả kết quả nhận diện (filter, phân trang).
-    -   Review Queue — case `PENDING` cần xác nhận/từ chối.
--   **Actions**:
-    -   Upload ảnh (đơn hoặc batch tối đa 50).
-    -   Review: xác nhận (sửa biển số) hoặc từ chối kèm ghi chú.
-    -   Export OCR dataset (zip, status `CONFIRMED`).
--   **API**: `/api/plate-recognition/*` via `plateRecognitionService`.
-
-## 5. Technical Architecture
+## 4. Technical Architecture
 -   **Frontend**: Next.js 15 using the App Router for nested layouts and simplified data fetching.
 -   **API Integration**:
     -   `dashboardService`: Fetches summary data from `/api/dashboard/summary`.

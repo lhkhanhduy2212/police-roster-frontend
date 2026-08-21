@@ -53,7 +53,7 @@ export const formatOfficerStrength = (assignment: PatrolAssignment) => {
 };
 
 export const formatVehicleLabel = (assignment: PatrolAssignment) =>
-  assignment.vehicle?.licensePlate ?? "Chưa phân bổ";
+  assignment.vehicle?.plateNumber ?? "Chưa phân bổ";
 
 export const normalizeAlertLevel = (): AlertLevel => "info";
 

@@ -38,16 +38,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (account) {
         set({ user: account, isAuthenticated: true, isLoading: false });
       } else {
-        // No account from API - check if token exists to determine auth state
-        const token = typeof window !== "undefined" 
-          ? window.localStorage.getItem("accessToken") 
-          : null;
-        if (token) {
-          // Token exists but can't verify - set as authenticated (will be validated on next API call)
-          set({ user: null, isAuthenticated: true, isLoading: false });
-        } else {
-          set({ user: null, isAuthenticated: false, isLoading: false });
-        }
+        set({ user: null, isAuthenticated: false, isLoading: false });
       }
     } catch (error) {
       // Only log unexpected errors (network errors, 500, etc.)
@@ -56,16 +47,11 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (status !== 401 && status !== 404) {
         logger.error("AuthStore", "SESSION_VERIFY_FAILED", error);
       }
-      // For any error, check token to determine auth state
-      const token = typeof window !== "undefined" 
-        ? window.localStorage.getItem("accessToken") 
-        : null;
       set({ 
         user: null, 
-        isAuthenticated: !!token, // If token exists, assume authenticated (will be validated on next API call)
+        isAuthenticated: false,
         isLoading: false 
       });
     }
   },
 }));
-

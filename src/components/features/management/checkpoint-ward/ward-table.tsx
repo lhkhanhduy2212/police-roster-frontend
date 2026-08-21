@@ -20,10 +20,11 @@ type ReorderPayload = {
 
 type WardTableProps = {
   onSelectWard?: (ward: Ward) => void;
+  canManage?: boolean;
 };
 
 export function WardTable(props: WardTableProps = {}) {
-  const { onSelectWard } = props;
+  const { onSelectWard, canManage = true } = props;
   const { wards, loading, error } = useWards();
   const queryClient = useQueryClient();
   const ACTIONS = VI_POLICE_TEXT.common.actions;
@@ -238,27 +239,29 @@ export function WardTable(props: WardTableProps = {}) {
                       </td>
                     <td className="px-4 py-3 text-center">
                         <div className="flex items-center justify-center gap-2">
-                        <div className="flex items-center gap-1 rounded-full bg-slate-100 px-1 py-1">
-                          <button
-                            type="button"
-                            onClick={() => handleMove(index, "up")}
-                            disabled={disableUp}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
-                            title={ACTIONS.moveUp}
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleMove(index, "down")}
-                            disabled={disableDown}
-                            className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
-                            title={ACTIONS.moveDown}
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                          {onSelectWard ? (
+                        {canManage && (
+                          <div className="flex items-center gap-1 rounded-full bg-slate-100 px-1 py-1">
+                            <button
+                              type="button"
+                              onClick={() => handleMove(index, "up")}
+                              disabled={disableUp}
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
+                              title={ACTIONS.moveUp}
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMove(index, "down")}
+                              disabled={disableDown}
+                              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-white disabled:opacity-40"
+                              title={ACTIONS.moveDown}
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        )}
+                          {canManage && onSelectWard ? (
                           <button
                             type="button"
                             className="inline-flex h-8 items-center gap-1 rounded-full bg-blue-50 px-3 text-xs font-semibold text-blue-600 hover:bg-blue-100"
@@ -269,15 +272,17 @@ export function WardTable(props: WardTableProps = {}) {
                             Điều chỉnh
                           </button>
                         ) : null}
-                        <button
-                          type="button"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 disabled:opacity-40"
-                            onClick={() => handleDelete(ward)}
-                            disabled={isSaving}
-                          title={ACTIONS.delete}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                        {canManage && (
+                          <button
+                            type="button"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 disabled:opacity-40"
+                              onClick={() => handleDelete(ward)}
+                              disabled={isSaving}
+                            title={ACTIONS.delete}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        )}
                         </div>
                       </td>
                     </tr>
@@ -290,4 +295,3 @@ export function WardTable(props: WardTableProps = {}) {
     </Card>
   );
 }
-

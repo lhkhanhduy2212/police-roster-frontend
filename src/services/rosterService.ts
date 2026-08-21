@@ -7,6 +7,7 @@ import {
   rosterControllerGetRoster,
 } from "@/lib/api-gen/sdk.gen";
 import { unwrapApiData } from "@/lib/api-gen/helpers";
+import type { BulkAssignmentDto, FlatAssignmentDto } from "@/lib/api-gen/types.gen";
 import { httpClient } from "./httpClient";
 import type {
   AvailabilityResponse,
@@ -356,8 +357,20 @@ const bulkAssign = async (payload: BulkAssignPayload): Promise<BulkAssignRespons
       assignmentCount: payload.assignments.length,
     });
 
+    const body: BulkAssignmentDto = {
+      squadId: payload.squadId,
+      date: payload.date,
+      assignments: payload.assignments.map<FlatAssignmentDto>((assignment) => ({
+        targetId: assignment.targetId,
+        shiftId: Number(assignment.shiftId),
+        officerIds: assignment.memberIds,
+        ...(assignment.leaderId ? { leaderId: assignment.leaderId } : {}),
+        ...(assignment.vehicleId ? { vehicleId: assignment.vehicleId } : {}),
+      })),
+    };
+
     const { data } = await assignmentsControllerBulkAssign({
-      body: payload,
+      body,
       throwOnError: true,
     });
 
@@ -387,5 +400,4 @@ export const rosterService = {
   savePostToolsConfig,
   bulkAssign,
 };
-
 

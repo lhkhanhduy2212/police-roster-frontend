@@ -6,6 +6,10 @@ import {
   masterDataControllerUpdateMasterPost,
 } from "@/lib/api-gen/sdk.gen";
 import { unwrapApiData } from "@/lib/api-gen/helpers";
+import type {
+  CreateMasterPostDto,
+  UpdateMasterPostDto,
+} from "@/lib/api-gen/types.gen";
 import type { MasterPost } from "@/types";
 import { httpClient } from "./httpClient";
 import { logger } from "@/utils/logger";
@@ -115,6 +119,51 @@ const getClassification = (code: string | null | undefined, name: string): 'B_PL
 };
 
 type PostType = 'TRAFFIC' | 'WAREHOUSE' | 'UNIT_DUTY' | 'PATROL_ROUTE';
+
+const toApiPostType = (
+  type: MasterPost["type"],
+): CreateMasterPostDto["type"] =>
+  type === "B_PLUS" || type === "B_REGULAR" ? "TRAFFIC" : type;
+
+const toApiCategory = (
+  payload: MasterPostPayload,
+): CreateMasterPostDto["category"] | undefined => {
+  if (payload.category === "B_PLUS" || payload.category === "B_REGULAR") {
+    return payload.category;
+  }
+  if (payload.type === "B_PLUS" || payload.type === "B_REGULAR") {
+    return payload.type;
+  }
+  return undefined;
+};
+
+const toCreateMasterPostDto = (
+  payload: MasterPostPayload,
+): CreateMasterPostDto => ({
+  code: payload.code ?? "",
+  name: payload.name,
+  type: toApiPostType(payload.type),
+  ...(toApiCategory(payload) ? { category: toApiCategory(payload) } : {}),
+  ...(payload.description ? { description: payload.description } : {}),
+  ...(payload.shiftConfig ? { shiftConfig: payload.shiftConfig } : {}),
+  ...(payload.managingTeamId ? { managingTeamId: payload.managingTeamId } : {}),
+  ...(payload.wardId ? { wardId: payload.wardId } : {}),
+  ...(payload.managingBchId ? { managingBCHId: payload.managingBchId } : {}),
+});
+
+const toUpdateMasterPostDto = (
+  payload: MasterPostPayload,
+): UpdateMasterPostDto => ({
+  ...(payload.code ? { code: payload.code } : {}),
+  name: payload.name,
+  type: toApiPostType(payload.type),
+  ...(toApiCategory(payload) ? { category: toApiCategory(payload) } : {}),
+  ...(payload.description ? { description: payload.description } : {}),
+  ...(payload.shiftConfig ? { shiftConfig: payload.shiftConfig } : {}),
+  ...(payload.managingTeamId ? { managingTeamId: payload.managingTeamId } : {}),
+  ...(payload.wardId ? { wardId: payload.wardId } : {}),
+  ...(payload.managingBchId ? { managingBCHId: payload.managingBchId } : {}),
+});
 
 const getMasterPosts = async (type?: PostType | PostType[]): Promise<MasterPost[]> => {
   let response: unknown;
@@ -309,7 +358,7 @@ const reorderPosts = async (posts: MasterPost[]): Promise<void> => {
 
 const createMasterPost = async (payload: MasterPostPayload): Promise<void> => {
   await masterDataControllerCreateMasterPost({
-    body: payload,
+    body: toCreateMasterPostDto(payload),
     throwOnError: true,
   });
 };
@@ -321,7 +370,7 @@ const updateMasterPost = async (
   const idString = typeof id === "string" ? id : String(id);
   await masterDataControllerUpdateMasterPost({
     path: { id: idString },
-    body: payload,
+    body: toUpdateMasterPostDto(payload),
     throwOnError: true,
   });
 };
@@ -341,4 +390,3 @@ export const masterPostService = {
   updateMasterPost,
   deleteMasterPost,
 };
-
